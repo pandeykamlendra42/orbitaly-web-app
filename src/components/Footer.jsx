@@ -70,6 +70,14 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               <li>
                 <Link
+                  to="/about"
+                  className="text-[14px] text-white/70 transition-colors hover:text-white"
+                >
+                  About us
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/trust"
                   className="text-[14px] text-white/70 transition-colors hover:text-white"
                 >

@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Landing from './pages/Landing'
 import Trust from './pages/Trust'
 import Privacy from './pages/Privacy'
+import About from './pages/About'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 
@@ -56,6 +57,7 @@ export default function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/about" element={<About />} />
           <Route path="/trust" element={<Trust />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           {/* The privacy policy PDF cites this URL for the lender list. */}
