@@ -1,5 +1,6 @@
 import HomeHero from '../sections/HomeHero'
 import Journey from '../sections/Journey'
+import Traction from '../sections/Traction'
 import Problems from '../sections/Problems'
 import LendingPartners from '../sections/LendingPartners'
 import TrustSummary from '../sections/TrustSummary'
@@ -14,6 +15,7 @@ export default function Landing() {
     <main className="bg-paper">
       <HomeHero />
       <Journey />
+      <Traction />
       <Problems index={1} />
       <LendingPartners />
       <TrustSummary index={2} />

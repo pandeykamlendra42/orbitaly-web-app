@@ -39,6 +39,17 @@ export const LEDGER = {
   ],
 }
 
+/**
+ * Defaults for the funding calculator on Plan & Fund. These are illustrative
+ * starting points so the sliders open somewhere sensible — not rates or terms
+ * offered by Orbitaly or any lending partner. The lender sets actual pricing.
+ */
+export const LOAN_ESTIMATE = {
+  contribution: 500000, // what the family can put in, ₹
+  rate: { min: 7, max: 16, step: 0.25, default: 10 }, // % per year
+  tenure: { min: 1, max: 15, step: 1, default: 7 }, // years
+}
+
 /* ---------------------------- expert network ---------------------------- */
 
 // §6 — what a student should be able to see about a counsellor before booking.
@@ -109,3 +120,29 @@ export const TRUST_POINTS = [
       'Profile information reaches a counsellor or partner only with your consent, and you can withdraw it. Students under 18 are onboarded only with explicit parental consent.',
   },
 ]
+
+/* ------------------------------- traction ------------------------------- */
+
+/**
+ * Reach figures for the stats band (sections/Traction.jsx).
+ *
+ * Only real, verifiable numbers go here — each must be backed by records we
+ * could show a regulator or a journalist. A stat with `value: null` is not
+ * rendered, and the whole band stays hidden until at least one has a value
+ * and `asOf` is set. Never round up into a "+" the records don't support.
+ *
+ * Disbursement is done by the lending partners, not Orbitaly — keep the
+ * label saying so.
+ */
+export const TRACTION = {
+  asOf: '', // e.g. 'November 2026'
+  stats: [
+    { id: 'colleges', label: 'Colleges & universities', value: null },
+    { id: 'schools', label: 'Schools', value: null },
+    { id: 'coaching', label: 'Coaching institutes', value: null },
+    { id: 'students', label: 'Students supported', value: null },
+    { id: 'disbursed', label: 'Loans disbursed through our lending partners', value: null },
+  ],
+  // Optional one-line source note shown under the band.
+  note: '',
+}
