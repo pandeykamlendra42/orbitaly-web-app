@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react'
 import { Reveal, SectionHead } from '../components/ui'
-import StatusLabel from '../components/StatusLabel'
 import EnquiryForm from '../components/EnquiryForm'
 import { LEADS_ENABLED } from '../lib/leads'
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../content/site'
@@ -8,12 +7,12 @@ import { CONTACT_EMAIL, CONTACT_MAILTO } from '../content/site'
 /* Replaces the single "Partner With Us" button that was the only call to
    action on the old site, and pointed at an empty mailto. Three audiences —
    the student door was the survey while it ran; now it's the shared inbox. */
-export default function ThreeDoors() {
+export default function ThreeDoors({ index } = {}) {
   return (
     <section id="contact" className="scroll-mt-20 border-b border-rule bg-paper py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal>
-          <SectionHead index={8} eyebrow="Get involved" title="Three ways in." />
+          <SectionHead index={index} eyebrow="Get involved" title="Three ways in." />
         </Reveal>
 
         <div className="mt-16 grid gap-px border border-rule bg-rule lg:grid-cols-3">
@@ -49,7 +48,6 @@ export default function ThreeDoors() {
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
                   Counsellors
                 </span>
-                <StatusLabel state="partners" />
               </div>
 
               <h3 className="mt-6 font-display text-[22px] font-bold leading-[1.2] tracking-[-0.025em] text-ink">
@@ -62,7 +60,7 @@ export default function ThreeDoors() {
               </p>
 
               <a
-                href="#experts"
+                href="/experts"
                 className="mt-8 inline-flex items-center justify-between gap-3 rounded-sm border border-ink px-6 py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
               >
                 Join the network

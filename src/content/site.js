@@ -24,10 +24,17 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 // export const SURVEY_PATH = '/student-survey-v1'
 
 export const NAV_LINKS = [
-  { label: 'Learn', href: '/#learn' },
-  { label: 'Earn', href: '/#earn' },
-  { label: 'Grow', href: '/#grow' },
-  { label: 'Plan & Fund', href: '/#fund' },
-  { label: 'Experts', href: '/#experts' },
-  { label: 'Trust', href: '/trust' },
+  { label: 'Learn', href: '/learn' },
+  { label: 'Earn', href: '/earn' },
+  { label: 'Grow', href: '/grow' },
+  { label: 'Plan & Fund', href: '/plan-and-fund' },
+  { label: 'Experts', href: '/experts' },
+  { label: 'For Institutions', href: '/institutions' },
 ]
+
+// The Orbitaly web app. Product CTAs (check eligibility, funding gap, get
+// started) go here. Override per environment with VITE_APP_URL — the default
+// is the UAT build, so set the production URL before launch.
+export const APP_URL = import.meta.env.VITE_APP_URL || 'https://uat.app.orbitaly.in/'
+
+export const NAV_CTA = { label: 'Explore Orbitaly', href: APP_URL }

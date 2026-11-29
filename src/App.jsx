@@ -6,6 +6,11 @@ import Landing from './pages/Landing'
 import Trust from './pages/Trust'
 import Privacy from './pages/Privacy'
 import About from './pages/About'
+import PillarPage from './pages/PillarPage'
+import FundHub from './pages/FundHub'
+import LoanPage from './pages/LoanPage'
+import Experts from './pages/Experts'
+import Institutions from './pages/Institutions'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 
@@ -58,6 +63,20 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/about" element={<About />} />
+          <Route path="/learn" element={<PillarPage key="learn" id="learn" />} />
+          <Route path="/earn" element={<PillarPage key="earn" id="earn" />} />
+          <Route path="/grow" element={<PillarPage key="grow" id="grow" />} />
+          <Route path="/plan-and-fund" element={<FundHub />} />
+          <Route
+            path="/plan-and-fund/education-loan"
+            element={<LoanPage key="education-loan" id="education-loan" />}
+          />
+          <Route
+            path="/plan-and-fund/personal-loan"
+            element={<LoanPage key="personal-loan" id="personal-loan" />}
+          />
+          <Route path="/experts" element={<Experts />} />
+          <Route path="/institutions" element={<Institutions />} />
           <Route path="/trust" element={<Trust />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           {/* The privacy policy PDF cites this URL for the lender list. */}

@@ -49,8 +49,11 @@ function H2({ children, className = '' }) {
 function TeamCard({ m }) {
   const src = PHOTOS[m.photo]
   return (
-    <div className="flex h-full flex-col items-center bg-paper p-6 text-center ring-1 ring-rule">
-      <div className="h-28 w-28 overflow-hidden rounded-full ring-2 ring-brand-bright/60 ring-offset-4 ring-offset-paper">
+    // Subgrid: photo, name/role and "Previously" each sit on a row shared by
+    // every card in the same grid row, so the rules line up without reserving
+    // height for the longest name.
+    <div className="row-span-3 grid grid-rows-subgrid justify-items-center gap-y-0 bg-paper px-4 py-5 text-center ring-1 ring-rule sm:p-6">
+      <div className="h-20 w-20 overflow-hidden rounded-full ring-2 ring-brand-bright/60 ring-offset-4 ring-offset-paper sm:h-24 sm:w-24">
         {src ? (
           <img
             src={src}
@@ -62,22 +65,27 @@ function TeamCard({ m }) {
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-full w-full items-center justify-center bg-brand-wash font-display text-[28px] font-bold text-brand"
+            className="flex h-full w-full items-center justify-center bg-brand-wash font-display text-[24px] font-bold text-brand"
           >
             {initials(m.name)}
           </div>
         )}
       </div>
-      {/* Fixed height on multi-column layouts so the "Previously" rules line up. */}
-      <div className="sm:min-h-[8.25rem]">
-        <h3 className="mt-6 font-display text-[18px] font-bold tracking-[-0.02em] text-ink">
+      <div className="pb-4 pt-4 sm:pt-5">
+        <h3 className="font-display text-[15.5px] font-bold leading-[1.25] tracking-[-0.02em] text-ink sm:text-[18px]">
           {m.name}
         </h3>
-        <p className="mt-2 text-[14px] font-semibold text-brand">{m.role}</p>
+        <p className="mt-1.5 text-[12.5px] font-semibold leading-[1.35] text-brand sm:text-[14px]">
+          {m.role}
+        </p>
       </div>
-      <div className="mt-5 w-full border-t border-rule pt-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3">Previously</p>
-        <p className="mt-2 text-[13px] leading-[1.6] text-ink-2">{m.previously.join(' · ')}</p>
+      <div className="w-full border-t border-rule pt-4">
+        <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-3 sm:text-[10px]">
+          Previously
+        </p>
+        <p className="mt-1.5 text-[12px] leading-[1.55] text-ink-2 sm:text-[13px]">
+          {m.previously.join(' · ')}
+        </p>
       </div>
     </div>
   )
@@ -153,9 +161,15 @@ export default function About() {
               <p className="mt-5 text-[16.5px] leading-[1.65] text-ink-2">{TEAM.lede}</p>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {/* Two-up on phones and tablets; from lg, as many equal columns as
+              there are people (up to ~5 at this width), so no empty slots. */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
             {TEAM.members.map((m, i) => (
-              <Reveal key={m.name} delay={i * 0.05} className="h-full">
+              <Reveal
+                key={m.name}
+                delay={i * 0.05}
+                className="row-span-3 grid grid-rows-subgrid gap-y-0"
+              >
                 <TeamCard m={m} />
               </Reveal>
             ))}

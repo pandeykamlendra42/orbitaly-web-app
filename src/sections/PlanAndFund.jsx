@@ -1,5 +1,6 @@
 import { Reveal, SectionHead } from '../components/ui'
-import StatusLabel from '../components/StatusLabel'
+import { ArrowRight } from 'lucide-react'
+import { APP_URL } from '../content/site'
 import { LEDGER } from '../content/home'
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN')
@@ -14,7 +15,7 @@ const tuitionShare = Math.round((tuition / total) * 100)
  * categories rendered as the document they actually arrive as, so the argument
  * is carried by the shape of the table rather than by an adjective.
  */
-export default function PlanAndFund() {
+export default function PlanAndFund({ index } = {}) {
   return (
     <section id="fund" className="on-navy scroll-mt-20 bg-brand-deep py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
@@ -22,7 +23,7 @@ export default function PlanAndFund() {
           <div>
             <Reveal>
               <SectionHead
-                index={3}
+                index={index}
                 eyebrow="Plan & Fund"
                 onNavy
                 title="The cost of an education is not the cost of the course."
@@ -31,9 +32,13 @@ export default function PlanAndFund() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="mt-10">
-                <StatusLabel state="building" onNavy />
-              </div>
+              <a
+                href={APP_URL}
+                className="group mt-10 inline-flex items-center gap-2.5 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-deep transition-colors hover:bg-paper-2"
+              >
+                Check your funding gap
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
 
               <p className="mt-6 max-w-[44ch] text-[15px] leading-[1.7] text-white/60">
                 When funding is the blocker we route you to regulated bank and NBFC

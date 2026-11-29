@@ -1,11 +1,10 @@
 import { Reveal, SectionHead } from '../components/ui'
-import StatusLabel from '../components/StatusLabel'
 import EnquiryForm from '../components/EnquiryForm'
 import { EXPERT_SIGNALS } from '../content/home'
 import { LEADS_ENABLED } from '../lib/leads'
 import { CONTACT_MAILTO } from '../content/site'
 
-export default function ExpertNetwork() {
+export default function ExpertNetwork({ index } = {}) {
   return (
     <section id="experts" className="scroll-mt-20 border-b border-rule bg-paper py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
@@ -13,7 +12,7 @@ export default function ExpertNetwork() {
           <div>
             <Reveal>
               <SectionHead
-                index={4}
+                index={index}
                 eyebrow="Expert Network"
                 title="The right counsellor depends on your course, country, profile and goal."
                 lede="Not a directory you scroll. Two or three verified experts matched to your situation, with the reason for the match written down — and every commercial relationship on the table before you book anything."
@@ -45,7 +44,6 @@ export default function ExpertNetwork() {
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
                   For counsellors
                 </span>
-                <StatusLabel state="partners" />
               </div>
 
               <h3 className="mt-5 font-display text-[24px] font-bold leading-[1.2] tracking-[-0.025em] text-ink">

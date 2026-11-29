@@ -29,13 +29,15 @@ export function SectionHead({ index, eyebrow, title, lede, onNavy = false, class
   return (
     <div className={`max-w-[54ch] ${className}`}>
       <div className="flex items-baseline gap-4">
-        <span
-          className={`font-mono text-[11px] tracking-[0.14em] ${
-            onNavy ? 'text-brand-bright' : 'text-brand'
-          }`}
-        >
-          {String(index).padStart(2, '0')}
-        </span>
+        {index != null && (
+          <span
+            className={`font-mono text-[11px] tracking-[0.14em] ${
+              onNavy ? 'text-brand-bright' : 'text-brand'
+            }`}
+          >
+            {String(index).padStart(2, '0')}
+          </span>
+        )}
         <span
           className={`font-mono text-[11px] uppercase tracking-[0.2em] ${
             onNavy ? 'text-white/50' : 'text-ink-3'

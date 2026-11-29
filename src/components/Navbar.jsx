@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { NAV_LINKS, CONTACT_MAILTO } from '../content/site'
+import { NAV_LINKS, NAV_CTA } from '../content/site'
 
 export default function Navbar() {
   const { pathname } = useLocation()
@@ -33,24 +33,30 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-[14px] font-medium text-ink-2 transition-colors hover:text-brand"
-            >
-              {l.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((l) => {
+            const active = pathname === l.href || pathname.startsWith(`${l.href}/`)
+            return (
+              <Link
+                key={l.label}
+                to={l.href}
+                aria-current={active ? 'page' : undefined}
+                className={`text-[14px] font-medium transition-colors hover:text-vivid ${
+                  active ? 'text-vivid' : 'text-ink-2'
+                }`}
+              >
+                {l.label}
+              </Link>
+            )
+          })}
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href={CONTACT_MAILTO}
-            className="hidden rounded-sm bg-brand px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep sm:block"
+          <Link
+            to={NAV_CTA.href}
+            className="hidden rounded-lg bg-vivid px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-vivid-deep sm:block"
           >
-            Get in touch
-          </a>
+            {NAV_CTA.label}
+          </Link>
 
           <button
             onClick={() => setOpen(!open)}
@@ -73,22 +79,22 @@ export default function Navbar() {
           >
             <div className="px-6 py-3">
               {NAV_LINKS.map((l) => (
-                <a
+                <Link
                   key={l.label}
-                  href={l.href}
+                  to={l.href}
                   onClick={() => setOpen(false)}
                   className="block border-b border-rule-2 py-3.5 text-[15px] font-medium text-ink"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href={CONTACT_MAILTO}
+              <Link
+                to={NAV_CTA.href}
                 onClick={() => setOpen(false)}
-                className="mt-4 mb-2 block rounded-sm bg-brand px-5 py-3.5 text-center text-[15px] font-semibold text-white"
+                className="mt-4 mb-2 block rounded-lg bg-vivid px-5 py-3.5 text-center text-[15px] font-semibold text-white"
               >
-                Get in touch
-              </a>
+                {NAV_CTA.label}
+              </Link>
             </div>
           </motion.div>
         )}

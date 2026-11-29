@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* `short:` — desktop-width screens with little height. Windows laptops at
+   125–150% display scaling give the browser ~620–720px of height (vs ~800+
+   on a Mac at the same width), so heroes sized by width alone push their
+   buttons below the fold there. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
 @theme {
   /* Display: tight, engineered, confident at large sizes. Body: Inter, which
      is a workhorse text face here rather than the display face. Mono is not
@@ -28,6 +34,11 @@
 
   --color-brand: #0d2b8e;
   --color-brand-deep: #0a2472;
+  /* Brighter royal blue for the product-led pages: primary buttons, the
+     accent line in headlines, journey chips. Navy stays the field colour. */
+  --color-vivid: #1d43d8;
+  --color-vivid-deep: #1636b3;
+  --color-vivid-wash: #eef2ff;
   --color-brand-bright: #00aeef;
   --color-brand-wash: #eaf0fd;
 

@@ -14,17 +14,19 @@ const cols = [
   {
     title: 'The journey',
     links: [
-      { label: 'Learn', href: '/#learn' },
-      { label: 'Earn', href: '/#earn' },
-      { label: 'Grow', href: '/#grow' },
-      { label: 'Plan & Fund', href: '/#fund' },
+      { label: 'Learn', href: '/learn' },
+      { label: 'Earn', href: '/earn' },
+      { label: 'Grow', href: '/grow' },
+      { label: 'Plan & Fund', href: '/plan-and-fund' },
+      { label: 'Education loans', href: '/plan-and-fund/education-loan' },
+      { label: 'Personal loans', href: '/plan-and-fund/personal-loan' },
     ],
   },
   {
     title: 'Network',
     links: [
-      { label: 'Expert Network', href: '/#experts' },
-      { label: 'What we’re building', href: '/#roadmap' },
+      { label: 'Expert Network', href: '/experts' },
+      { label: 'For Institutions', href: '/institutions' },
       { label: 'Partner with us', href: '/#contact' },
     ],
   },
@@ -51,12 +53,12 @@ export default function Footer() {
               <ul className="mt-5 space-y-3">
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    <a
-                      href={l.href}
+                    <Link
+                      to={l.href}
                       className="text-[14px] text-white/70 transition-colors hover:text-white"
                     >
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

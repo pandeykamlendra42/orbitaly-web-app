@@ -26,7 +26,7 @@ const FIELDS = {
 const inputClass =
   'w-full rounded-sm border border-rule bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-ink-3 focus:border-brand focus:outline-none'
 
-export default function EnquiryForm({ kind, submitLabel = 'Submit' }) {
+export default function EnquiryForm({ kind, submitLabel = 'Submit', submitKind, extra }) {
   const fields = FIELDS[kind]
   const [values, setValues] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | done | error
@@ -39,7 +39,7 @@ export default function EnquiryForm({ kind, submitLabel = 'Submit' }) {
     setStatus('sending')
     setError('')
     try {
-      await submitLead(kind, values)
+      await submitLead(submitKind ?? kind, { ...values, ...extra })
       setStatus('done')
     } catch (err) {
       setError(err.message)

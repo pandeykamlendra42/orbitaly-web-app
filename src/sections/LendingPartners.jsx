@@ -1,13 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/ui'
-import StatusLabel from '../components/StatusLabel'
 import { LENDING_PARTNERS } from '../content/home'
-import iciciLogo from '../assets/icici-bank.svg'
-
-// Logos live in src/assets so Vite fingerprints them; the content file stays
-// plain data. Add a line here when a partner is added to LENDING_PARTNERS.
-const LOGOS = { icici: iciciLogo }
+import { PARTNER_LOGOS as LOGOS } from '../lib/partnerLogos'
 
 /**
  * The lenders behind Plan & Fund.
@@ -32,7 +27,6 @@ export default function LendingPartners() {
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
                 Lending partners
               </span>
-              <StatusLabel state="live" />
             </div>
             <h2
               id="lenders-heading"
@@ -83,10 +77,6 @@ export default function LendingPartners() {
                       Status
                     </dt>
                     <dd className="-mt-2 text-[14.5px] text-ink-2 sm:mt-0">{p.kind}</dd>
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-3">
-                      Covers
-                    </dt>
-                    <dd className="-mt-2 text-[14.5px] text-ink-2 sm:mt-0">{p.role}</dd>
                   </dl>
                 </li>
               ))}

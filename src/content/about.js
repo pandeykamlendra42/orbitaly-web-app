@@ -79,13 +79,7 @@ export const TEAM = {
       previously: ['Encora', 'Niro Money', 'Amplus Solar', 'BigStep Technologies'],
       photo: 'Profile - Kamlendar',
       photoPosition: '50% 30%',
-    },
-    {
-      name: 'Subir Kumar Ray',
-      role: 'Chief Business Officer',
-      previously: ['Standard Chartered', 'ICICI Bank', 'Ambit Finvest'],
-      photo: 'subir-kumar-ray',
-    },
+    }
   ],
   closing:
     'A balanced founding team spanning regulated lending, enterprise technology, product engineering and market execution.',

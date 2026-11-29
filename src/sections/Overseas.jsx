@@ -1,22 +1,18 @@
 import { Reveal, SectionHead } from '../components/ui'
-import StatusLabel from '../components/StatusLabel'
 import { OVERSEAS_STEPS } from '../content/home'
 
-export default function Overseas() {
+export default function Overseas({ index } = {}) {
   return (
     <section className="border-b border-rule bg-paper-2 py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Reveal>
             <SectionHead
-              index={5}
+              index={index}
               eyebrow="Overseas"
               title="India or abroad? Don't start with a university list."
               lede="Start with the life you want after it. Studying abroad isn't a filter on a college search — it's a decision with a career, a cost and a funding plan attached, and it deserves the whole sequence."
             />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <StatusLabel state="building" className="mb-2" />
           </Reveal>
         </div>
 

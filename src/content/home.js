@@ -1,62 +1,9 @@
 /**
  * Homepage copy, as data.
  *
- * Keeping it here rather than inline in JSX is what makes the §25 research
- * mandate cheap: testing the Future Fit proposition against the Education
- * Journey Planner is a change to HERO_VARIANTS and a config flag, not a
- * redeploy of the section components.
+ * The sections that stay on the homepage below the hero and journey cards.
+ * The hero, journey and product-page copy live in pages.js.
  */
-
-import { CONTACT_MAILTO } from './site'
-
-/* ------------------------------- hero ---------------------------------- */
-
-export const HERO_VARIANTS = {
-  // Broad hook. §26 is explicit that Orbitaly wins by being the place someone
-  // returns to when the question is "what should I do next?" — so the brand
-  // line is about direction, not about money. §23: lending must not define it.
-  direction: {
-    eyebrow: 'Learn · Earn · Grow',
-    headline: "You don't need more options.",
-    headlineAccent: 'You need the next step.',
-    sub: 'Orbitaly works out where you are, then shows you the one thing worth doing next.',
-  },
-  // High-intent alternative — §13's "primary high-intent monetisable hook".
-  journeyPlanner: {
-    eyebrow: 'Plan the whole journey',
-    headline: 'The cost of an education',
-    headlineAccent: 'is not the cost of the course.',
-    sub: 'Tuition is the number everyone quotes. It is rarely more than half of what the journey actually takes. Work out the real figure before you decide how to fund it.',
-  },
-}
-
-export const ACTIVE_HERO = 'direction'
-
-/**
- * The hero preview.
- *
- * The whole product in one screen: who you are, the single next action, and
- * the three pillars queued behind it. It has to teach Learn · Earn · Grow at a
- * glance — a visitor should not have to read a paragraph to understand what
- * Orbitaly is.
- *
- * Illustrative, and labelled as such on the page. No figure here is a claim
- * about real users, and nothing states traction.
- */
-export const PREVIEW = {
-  who: 'Aarav',
-  context: 'Engineering · Year 2 · considering PG abroad',
-  next: {
-    label: 'Work out what a PG abroad would actually cost',
-    meta: 'About 6 minutes',
-    reason: 'You said funding is the thing most likely to stop you',
-  },
-  queue: [
-    { pillar: 'Learn', item: 'Career direction · Data & analytics', state: 'Done' },
-    { pillar: 'Earn', item: '3 roles match your profile', state: 'Ready' },
-    { pillar: 'Grow', item: 'First savings goal', state: 'Later' },
-  ],
-}
 
 /* ------------------------------ problems -------------------------------- */
 
@@ -68,37 +15,6 @@ export const PROBLEMS = [
   { q: 'Which counsellor do I even trust?', who: 'Any stage' },
   { q: 'Why am I not getting shortlisted?', who: 'Final year · graduate' },
   { q: 'Nobody taught me how money works.', who: 'First job' },
-]
-
-/* -------------------------- the three pillars --------------------------- */
-
-// A sequence, not three parallel products — so the numbering is doing real
-// work here rather than decorating.
-export const PILLARS = [
-  {
-    id: 'learn',
-    tag: 'Learn',
-    title: 'Understand yourself before you pick a path',
-    body: 'A short diagnostic that turns your strengths and interests into career directions you can act on — then the courses, colleges and skills each one needs.',
-    items: ['Future Fit Check', 'Career GPS', 'Course & college navigator', 'Skill Gap Map'],
-    state: 'building',
-  },
-  {
-    id: 'earn',
-    tag: 'Earn',
-    title: 'Turn what you can do into work',
-    body: "Internships, projects and entry-level roles matched to your profile, with a plain explanation of why each fits and what you're missing.",
-    items: ['Opportunity match', 'Fitment score', 'Profile-to-portfolio', 'Application copilot'],
-    state: 'planned',
-  },
-  {
-    id: 'grow',
-    tag: 'Grow',
-    title: 'Build financial confidence early',
-    body: 'The money skills nobody teaches — budgeting, credit, taxes, saving and investing — alongside goals you set for yourself.',
-    items: ['Financial Fitness Check', 'First Salary Mode', 'Goal Builder', 'Credit readiness'],
-    state: 'planned',
-  },
 ]
 
 /* --------------------------- plan & fund -------------------------------- */
@@ -159,45 +75,8 @@ export const LENDING_PARTNERS = [
     id: 'icici',
     name: 'ICICI Bank',
     kind: 'Scheduled commercial bank · RBI regulated',
-    role: 'Education loans, India and overseas',
+    role: '',
     href: 'https://www.icicibank.com/',
-  },
-]
-
-/* ------------------------------- roadmap -------------------------------- */
-
-/**
- * Replaces the invented traction strip in the v3 comp — "12,400+ students
- * helped", a named testimonial, real universities in a matched-opportunity UI.
- * None of that is true yet, and §23 is explicit that survey enthusiasm is not
- * behaviour. An honest order of operations does the same job.
- */
-export const ROADMAP = [
-  {
-    state: 'done',
-    title: 'Student discovery research',
-    body: 'What students actually struggle with, what they have already paid to solve, and what they would use. The survey has closed — the responses decide what we build first.',
-    action: { label: 'Get in touch', href: CONTACT_MAILTO },
-  },
-  {
-    state: 'building',
-    title: 'Education Journey Planner',
-    body: 'The complete cost of a course — every line, not just tuition — the gap against what a family can contribute, and the funding routes available through regulated partners.',
-  },
-  {
-    state: 'building',
-    title: 'Future Fit & Career GPS',
-    body: 'A short diagnostic that turns strengths and interests into career directions, each with the courses, skills and next actions behind it.',
-  },
-  {
-    state: 'partners',
-    title: 'Orbitaly Expert Network',
-    body: 'Matched, verified counsellors with their specialisation and commercial relationships shown up front. Counsellors can register now.',
-  },
-  {
-    state: 'planned',
-    title: 'Earn, Perks and Grow',
-    body: 'Opportunity matching, member benefits and the financial-capability tools. Sequenced after guidance and planning are genuinely useful.',
   },
 ]
 

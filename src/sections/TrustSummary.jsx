@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom'
 import { Reveal, SectionHead } from '../components/ui'
 import { TRUST_POINTS } from '../content/home'
 
-export default function TrustSummary() {
+export default function TrustSummary({ index } = {}) {
   return (
     <section className="on-navy bg-brand-deep py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal>
           <SectionHead
-            index={7}
+            index={index}
             eyebrow="How this works"
             onNavy
             title="A platform that claims to cut through noise can't quietly add to it."

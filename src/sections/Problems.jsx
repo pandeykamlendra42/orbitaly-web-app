@@ -1,13 +1,13 @@
 import { Reveal, SectionHead } from '../components/ui'
 import { PROBLEMS } from '../content/home'
 
-export default function Problems() {
+export default function Problems({ index } = {}) {
   return (
     <section className="border-b border-rule bg-paper-2 py-24 lg:py-28">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal>
           <SectionHead
-            index={1}
+            index={index}
             eyebrow="The problem"
             title="More information than ever. Less direction than ever."
             lede="Every one of these has an answer. They're just scattered across counsellors, portals, agents, coaching centres and whichever relative spoke last."
