@@ -45,7 +45,6 @@ import {
   Globe,
   Calculator,
   Eye,
-  Award,
 } from 'lucide-react'
 import { APP_URL } from './site'
 
@@ -364,9 +363,9 @@ export const FUND_HUB = {
     chipIcon: Wallet,
     lead: 'Plan your education.',
     accent: 'Find the right funding.',
-    sub: 'Understand the true cost, explore loans and scholarships, and get expert guidance to make it happen.',
+    sub: 'Understand the true cost, explore the right funding for your next step, and get guidance to make it happen.',
     features: [
-      { icon: Layers, label: 'Loans & scholarships' },
+      { icon: Layers, label: 'Multiple funding options' },
       { icon: ShieldCheck, label: 'Regulated lending partners' },
       { icon: Headphones, label: 'Guided support' },
     ],
@@ -386,10 +385,10 @@ export const FUND_HUB = {
         to: '/plan-and-fund/education-loan',
       },
       {
-        icon: Award,
-        title: 'Scholarships',
-        body: 'Discover the ones that fit you',
-        to: APP_URL,
+        icon: Plane,
+        title: 'Study Abroad',
+        body: 'Fund tuition, travel and living overseas',
+        to: '/plan-and-fund/education-loan',
       },
       {
         icon: Calculator,
@@ -415,10 +414,17 @@ export const FUND_HUB = {
       to: '/plan-and-fund/personal-loan',
     },
     {
-      icon: Award,
+      icon: Plane,
       tone: 'purple',
-      title: 'Scholarships',
-      body: 'Find scholarships based on your course, profile and goals.',
+      title: 'Study Abroad',
+      body: 'Tuition, travel, visa and living costs for studying overseas.',
+      to: '/plan-and-fund/education-loan',
+    },
+    {
+      icon: BookOpen,
+      tone: 'amber',
+      title: 'Coaching & Skill Courses',
+      body: 'Entrance coaching, certifications and upskilling programmes.',
       to: APP_URL,
     },
     {
@@ -428,20 +434,13 @@ export const FUND_HUB = {
       body: 'See the full cost of your course — not just tuition.',
       to: APP_URL,
     },
-    {
-      icon: Users,
-      tone: 'amber',
-      title: 'Expert Guidance',
-      body: 'Talk to verified counsellors about courses, costs and funding.',
-      to: '/experts',
-    },
   ],
   steps: {
     lead: 'From plan',
     accent: 'to funding.',
     items: [
       { icon: Calculator, title: 'Know the real cost', body: 'Every line, not just tuition.' },
-      { icon: Search, title: 'Explore options', body: 'Loans, scholarships, savings.' },
+      { icon: Search, title: 'Explore options', body: 'Loans, savings and family support.' },
       { icon: FileText, title: 'Apply with support', body: 'We help you prepare.' },
       { icon: Handshake, title: 'Lender decides', body: 'Terms are the lender\'s, in writing.' },
     ],

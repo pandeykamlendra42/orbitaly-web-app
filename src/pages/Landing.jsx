@@ -1,6 +1,7 @@
 import HomeHero from '../sections/HomeHero'
 import Journey from '../sections/Journey'
 import Traction from '../sections/Traction'
+import TrustBadge from '../sections/TrustBadge'
 import Problems from '../sections/Problems'
 import LendingPartners from '../sections/LendingPartners'
 import TrustSummary from '../sections/TrustSummary'
@@ -16,6 +17,7 @@ export default function Landing() {
       <HomeHero />
       <Journey />
       <Traction />
+      <TrustBadge />
       <Problems index={1} />
       <LendingPartners />
       <TrustSummary index={2} />

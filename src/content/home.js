@@ -124,25 +124,77 @@ export const TRUST_POINTS = [
 /* ------------------------------- traction ------------------------------- */
 
 /**
- * Reach figures for the stats band (sections/Traction.jsx).
+ * Reach figures for the stats band on the homepage and Plan & Fund
+ * (sections/Traction.jsx). Numbers count up when the band scrolls into view.
  *
  * Only real, verifiable numbers go here — each must be backed by records we
  * could show a regulator or a journalist. A stat with `value: null` is not
  * rendered, and the whole band stays hidden until at least one has a value
- * and `asOf` is set. Never round up into a "+" the records don't support.
+ * and `asOf` is set. Only use a "+" suffix when the records support it.
+ *
+ * `value` is a plain number; `prefix`, `suffix` and `decimals` format it,
+ * e.g. { value: 12.5, prefix: '₹', suffix: ' Cr', decimals: 1 } → ₹12.5 Cr.
  *
  * Disbursement is done by the lending partners, not Orbitaly — keep the
  * label saying so.
  */
 export const TRACTION = {
-  asOf: '', // e.g. 'November 2026'
+  title: 'Orbitaly in numbers',
+  asOf: 'November 2026', // month the figures were last checked
   stats: [
-    { id: 'colleges', label: 'Colleges & universities', value: null },
-    { id: 'schools', label: 'Schools', value: null },
-    { id: 'coaching', label: 'Coaching institutes', value: null },
-    { id: 'students', label: 'Students supported', value: null },
-    { id: 'disbursed', label: 'Loans disbursed through our lending partners', value: null },
+    { id: 'students', label: 'Students supported', value: 10, suffix: 'k+' },
+    { id: 'colleges', label: 'Partner colleges & universities', value: 600, suffix: '+' },
+    { id: 'schools', label: 'Partner schools', value: 300, suffix: '+' },
+    { id: 'coaching', label: 'Partner coaching institutes', value: 300, suffix: '+' },
+    { id: 'counsellors', label: 'Verified counsellors', value: 100, suffix: '+' },
+    {
+      id: 'disbursed',
+      label: 'Loans disbursed through our lending partners',
+      value: 100,
+      prefix: '₹',
+      suffix: ' Cr',
+      decimals: 0,
+    },
   ],
   // Optional one-line source note shown under the band.
   note: '',
+}
+
+/* ------------------------------ trust badge ----------------------------- */
+
+/**
+ * The homepage trust badge. Every line must be backed by something the site
+ * already commits to — the lending partner list, the privacy policy, the
+ * Trust page. No certification marks (ISO, "RBI registered", etc.) unless
+ * Orbitaly actually holds them.
+ */
+export const TRUST_BADGE = {
+  title: 'Safe, regulated and transparent',
+  sub: 'What you can count on every time you use Orbitaly.',
+  points: [
+    {
+      id: 'regulated',
+      title: 'RBI-regulated lenders only',
+      body: 'Loans come only from regulated bank and NBFC partners. Orbitaly is not a lender.',
+    },
+    {
+      id: 'dpdp',
+      title: 'Protected under the DPDP Act',
+      body: 'Your personal data is handled under the Digital Personal Data Protection Act, 2023.',
+    },
+    {
+      id: 'consent',
+      title: 'Shared only with your consent',
+      body: 'Your profile reaches a lender, counsellor or partner only when you agree.',
+    },
+    {
+      id: 'grievance',
+      title: 'A named grievance officer',
+      body: 'A real person is accountable for your data and complaints.',
+    },
+  ],
+  links: [
+    { label: 'How Orbitaly works', to: '/trust' },
+    { label: 'Privacy policy', to: '/privacy-policy' },
+  ],
 }
