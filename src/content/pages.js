@@ -63,7 +63,7 @@ export const HOME_HERO = {
   accent: 'Find your next move.',
   sub: 'Explore courses and institutions in India and abroad. Plan education costs, prepare for work and build financial confidence.',
   ctas: [
-    { label: 'Explore Orbitaly', to: APP_URL },
+    { label: 'Check your funding gap', to: APP_URL },
     { label: 'See the journey', to: '/#journey' },
   ],
   tagline: 'Human-powered AI. One connected journey.',

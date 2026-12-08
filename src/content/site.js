@@ -52,4 +52,4 @@ export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').repl
 // is the UAT build, so set the production URL before launch.
 export const APP_URL = import.meta.env.VITE_APP_URL || 'https://uat.app.orbitaly.in/'
 
-export const NAV_CTA = { label: 'Explore Orbitaly', href: APP_URL }
+export const NAV_CTA = { label: 'Check funding gap', href: APP_URL }
