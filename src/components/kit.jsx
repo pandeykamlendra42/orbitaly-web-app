@@ -9,8 +9,6 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Reveal } from './ui'
 import { photo } from '../lib/photos'
-import EnquiryForm from './EnquiryForm'
-import { LEADS_ENABLED } from '../lib/leads'
 import { CONTACT_MAILTO, APP_URL } from '../content/site'
 
 export const Container = ({ children, className = '' }) => (
@@ -35,7 +33,7 @@ export function SmartLink({ to, children, ...rest }) {
 
 export function Button({ to, children, variant = 'primary', className = '', arrow = true }) {
   const styles = {
-    primary: 'bg-vivid text-white hover:bg-vivid-deep shadow-[0_10px_24px_-12px_rgba(29,67,216,0.7)]',
+    primary: 'bg-vivid text-white hover:bg-vivid-deep shadow-[0_10px_24px_-12px_rgba(13,42,142,0.6)]',
     secondary: 'border border-rule bg-paper text-ink hover:border-ink',
   }
   return (
@@ -72,10 +70,12 @@ export function Breadcrumb({ items }) {
             <Link to={it.to} className="text-ink-2 hover:text-vivid">
               {it.label}
             </Link>
-          ) : (
+          ) : i === items.length - 1 ? (
             <span aria-current="page" className="font-semibold text-vivid">
               {it.label}
             </span>
+          ) : (
+            <span className="text-ink-2">{it.label}</span>
           )}
         </span>
       ))}
@@ -399,37 +399,6 @@ export function Disclaimer({ children }) {
         {children}
       </p>
     </Container>
-  )
-}
-
-/**
- * The enquiry form when the leads endpoint is live, otherwise an honest
- * pre-addressed email. Never a form that posts into a 404.
- */
-export function LeadCapture({ kind, submitKind, interest, submitLabel, emailSubject }) {
-  if (LEADS_ENABLED) {
-    return (
-      <EnquiryForm
-        kind={kind}
-        submitKind={submitKind}
-        extra={interest ? { interest } : undefined}
-        submitLabel={submitLabel}
-      />
-    )
-  }
-  return (
-    <div>
-      <p className="text-[15px] leading-[1.65] text-ink-2">
-        Online applications open shortly. Until then, write to us and someone from the team will
-        get back to you.
-      </p>
-      <Button
-        to={`${CONTACT_MAILTO}?subject=${encodeURIComponent(emailSubject)}`}
-        className="mt-6"
-      >
-        Email the team
-      </Button>
-    </div>
   )
 }
 

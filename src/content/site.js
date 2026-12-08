@@ -23,14 +23,29 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 // the path here so it can be switched back on for a future cohort.
 // export const SURVEY_PATH = '/student-survey-v1'
 
+// Partner pages — the Partners menu in the nav and the footer's Network column.
+export const PARTNER_LINKS = [
+  { label: 'Institute partners', href: '/institutions', note: 'Colleges, schools, coaching' },
+  { label: 'Sourcing partners', href: '/sourcing-partners', note: 'Refer students, earn payouts' },
+  { label: 'Counsellors', href: '/counsellors', note: 'Join the expert network' },
+]
+
+// An entry with `children` renders as a dropdown (desktop) / group (mobile).
 export const NAV_LINKS = [
   { label: 'Learn', href: '/learn' },
   { label: 'Earn', href: '/earn' },
   { label: 'Grow', href: '/grow' },
   { label: 'Plan & Fund', href: '/plan-and-fund' },
   { label: 'Experts', href: '/experts' },
-  { label: 'For Institutions', href: '/institutions' },
+  { label: 'Partners', children: PARTNER_LINKS },
+  { label: 'About', href: '/about' },
 ]
+
+// Partner enquiries open WhatsApp with the form prefilled. International
+// format, digits only (e.g. '919876543210'). Override with VITE_WHATSAPP_NUMBER.
+// TODO(orbitaly): set the business number. While empty, the forms fall back
+// to a pre-filled email to CONTACT_EMAIL.
+export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '')
 
 // The Orbitaly web app. Product CTAs (check eligibility, funding gap, get
 // started) go here. Override per environment with VITE_APP_URL — the default

@@ -6,6 +6,7 @@ import {
   CIN,
   CONTACT_EMAIL,
   CONTACT_MAILTO,
+  PARTNER_LINKS,
 } from '../content/site'
 
 // Only destinations that exist. Links to pages we haven't built are worse than
@@ -26,8 +27,7 @@ const cols = [
     title: 'Network',
     links: [
       { label: 'Expert Network', href: '/experts' },
-      { label: 'For Institutions', href: '/institutions' },
-      { label: 'Partner with us', href: '/#contact' },
+      ...PARTNER_LINKS.map(({ label, href }) => ({ label, href })),
     ],
   },
 ]

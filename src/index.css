@@ -32,13 +32,12 @@
   --color-rule: #e1e7f2;
   --color-rule-2: #eef2f9;
 
-  --color-brand: #0d2b8e;
+  --color-brand: #0d2a8e;
   --color-brand-deep: #0a2472;
-  /* Brighter royal blue for the product-led pages: primary buttons, the
-     accent line in headlines, journey chips. Navy stays the field colour. */
-  --color-vivid: #1d43d8;
-  --color-vivid-deep: #1636b3;
-  --color-vivid-wash: #eef2ff;
+  /* Primary theme colour (#0D2A8E): buttons, accent text, chips, links. */
+  --color-vivid: #0d2a8e; /* primary theme colour */
+  --color-vivid-deep: #091f6b;
+  --color-vivid-wash: #eaeef9;
   --color-brand-bright: #00aeef;
   --color-brand-wash: #eaf0fd;
 
@@ -88,7 +87,7 @@ body {
 }
 
 ::selection {
-  background: #0d2b8e;
+  background: #0d2a8e;
   color: #ffffff;
 }
 
@@ -109,7 +108,7 @@ body {
 /* Brand blue rather than the cyan accent: cyan on white does not carry enough
    contrast for a focus indicator. */
 :focus-visible {
-  outline: 2px solid #0d2b8e;
+  outline: 2px solid #0d2a8e;
   outline-offset: 3px;
   border-radius: 2px;
 }

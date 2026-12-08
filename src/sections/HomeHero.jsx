@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Container, Button, Chip, Headline, SmartLink } from '../components/kit'
-import { HOME_HERO, JOURNEY } from '../content/pages'
+import { HOME_HERO, HERO_CARDS } from '../content/pages'
 import { photo } from '../lib/photos'
 
 const ROTATE_MS = 5000
@@ -20,7 +20,7 @@ function CardStack() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const n = JOURNEY.length
+  const n = HERO_CARDS.length
 
   useEffect(() => {
     if (reduce || paused) return
@@ -37,7 +37,7 @@ function CardStack() {
       onBlur={() => setPaused(false)}
     >
       <div className="relative mx-auto aspect-[4/3.4] w-full max-w-[560px] short:max-w-[min(560px,calc((100vh-250px)/0.85))]">
-        {JOURNEY.map((j, i) => {
+        {HERO_CARDS.map((j, i) => {
           let d = (i - active + n) % n
           if (d > n / 2) d -= n
           const slot = SLOTS[d] ?? SLOTS.hidden
@@ -88,7 +88,7 @@ function CardStack() {
       </div>
 
       <div className="mt-6 flex justify-center gap-2 short:mt-4" role="tablist" aria-label="Journey stages">
-        {JOURNEY.map((j, i) => (
+        {HERO_CARDS.map((j, i) => (
           <button
             key={j.id}
             role="tab"

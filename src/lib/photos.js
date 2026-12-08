@@ -7,7 +7,7 @@
  * renders an empty frame.
  *
  * Keys in use: learn, plan-fund, fund-hero, earn, grow, education-loan, personal-loan,
- * experts, institutions.
+ * experts, institutions, sourcing, counsellors.
  */
 import campus from '../assets/campus-dusk.jpg'
 import parents from '../assets/parent-morning.jpg'
@@ -30,6 +30,8 @@ const FALLBACK = {
   'education-loan': parents,
   'personal-loan': parents,
   experts: parents,
+  counsellors: parents,
+  sourcing: desk,
   earn: desk,
   grow: desk,
 }

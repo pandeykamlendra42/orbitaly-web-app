@@ -1,8 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Reveal, SectionHead } from '../components/ui'
-import EnquiryForm from '../components/EnquiryForm'
-import { LEADS_ENABLED } from '../lib/leads'
-import { CONTACT_EMAIL, CONTACT_MAILTO } from '../content/site'
+import { Link } from 'react-router-dom'
+import { CONTACT_MAILTO } from '../content/site'
 
 /* Replaces the single "Partner With Us" button that was the only call to
    action on the old site, and pointed at an empty mailto. Three audiences —
@@ -59,13 +58,13 @@ export default function ThreeDoors({ index } = {}) {
                 context, instead of leads you have to qualify yourself.
               </p>
 
-              <a
-                href="/experts"
+              <Link
+                to="/counsellors"
                 className="mt-8 inline-flex items-center justify-between gap-3 rounded-sm border border-ink px-6 py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
               >
                 Join the network
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </Reveal>
 
@@ -80,25 +79,24 @@ export default function ThreeDoors({ index } = {}) {
               </h3>
 
               <p className="mt-4 flex-1 text-[15px] leading-[1.65] text-ink-2">
-                Universities, lenders, employers and brands.
+                Colleges, schools and coaching institutes — and consultants or agents who
+                refer students for funding.
               </p>
 
-              <div className="mt-8">
-                {LEADS_ENABLED ? (
-                  <EnquiryForm kind="partner" submitLabel="Start a conversation" />
-                ) : CONTACT_EMAIL ? (
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}?subject=Orbitaly%20partnership%20enquiry`}
+              <div className="mt-8 grid gap-3">
+                {[
+                  { label: 'Institute partners', to: '/institutions' },
+                  { label: 'Sourcing partners', to: '/sourcing-partners' },
+                ].map((d) => (
+                  <Link
+                    key={d.to}
+                    to={d.to}
                     className="inline-flex items-center justify-between gap-3 rounded-sm border border-ink px-6 py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
                   >
-                    Email the team
+                    {d.label}
                     <ArrowRight className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <p className="border-t border-rule pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                    Enquiries open shortly
-                  </p>
-                )}
+                  </Link>
+                ))}
               </div>
             </div>
           </Reveal>

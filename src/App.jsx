@@ -10,7 +10,7 @@ import PillarPage from './pages/PillarPage'
 import FundHub from './pages/FundHub'
 import LoanPage from './pages/LoanPage'
 import Experts from './pages/Experts'
-import Institutions from './pages/Institutions'
+import PartnerPage from './pages/PartnerPage'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 
@@ -76,7 +76,15 @@ export default function App() {
             element={<LoanPage key="personal-loan" id="personal-loan" />}
           />
           <Route path="/experts" element={<Experts />} />
-          <Route path="/institutions" element={<Institutions />} />
+          <Route path="/institutions" element={<PartnerPage key="institutions" id="institutions" />} />
+          <Route
+            path="/sourcing-partners"
+            element={<PartnerPage key="sourcing" id="sourcing" />}
+          />
+          <Route
+            path="/counsellors"
+            element={<PartnerPage key="counsellors" id="counsellors" />}
+          />
           <Route path="/trust" element={<Trust />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           {/* The privacy policy PDF cites this URL for the lender list. */}
