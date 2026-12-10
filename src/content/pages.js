@@ -45,8 +45,15 @@ import {
   Globe,
   Calculator,
   Eye,
+  HandCoins,
+  IndianRupee,
+  Network,
+  Percent,
+  Clock,
+  UserPlus,
+  Share2,
 } from 'lucide-react'
-import { APP_URL } from './site'
+import { APP_URL, PARTNER_SIGNIN_URL, PARTNER_SIGNUP_URL } from './site'
 
 /* ------------------------------ homepage --------------------------------- */
 
@@ -56,16 +63,16 @@ export const HOME_HERO = {
   accent: 'Find your next move.',
   sub: 'Explore courses and institutions in India and abroad. Plan education costs, prepare for work and build financial confidence.',
   ctas: [
-    { label: 'Explore Orbitaly', to: APP_URL },
+    { label: 'Check your funding gap', to: APP_URL },
     { label: 'See the journey', to: '/#journey' },
   ],
   tagline: 'Human-powered AI. One connected journey.',
 }
 
-// The four stations, in order. Drives the hero carousel, the journey cards
-// and the nav. `photo` is a key for lib/photos.js.
-export const JOURNEY = [
-  {
+// The journey stations. Each drives a homepage journey card, a hero carousel
+// card and (through site.js) the nav. `photo` is a key for lib/photos.js.
+const STATION = {
+  learn: {
     id: 'learn',
     tag: 'Learn',
     icon: GraduationCap,
@@ -76,18 +83,29 @@ export const JOURNEY = [
     to: '/learn',
     photo: 'learn',
   },
-  {
+  fund: {
     id: 'fund',
     tag: 'Plan & Fund',
     icon: Wallet,
     title: 'Make a practical plan',
     sub: 'Discover the complete cost & identify the funding gap to close with available funding options',
     heroTitle: 'Know the real cost, then fund it.',
-    heroSub: 'Education and personal loans.',
+    heroSub: 'Education loans and cost planning.',
     to: '/plan-and-fund',
     photo: 'plan-fund',
   },
-  {
+  'personal-loan': {
+    id: 'personal-loan',
+    tag: 'Personal Loan',
+    icon: HandCoins,
+    title: 'Funds for what comes next',
+    sub: 'Laptop, relocation, deposits or family needs, from regulated lending partners',
+    heroTitle: 'Money for the big and small things.',
+    heroSub: 'Personal loans from regulated lenders.',
+    to: '/plan-and-fund/personal-loan',
+    photo: 'personal-loan',
+  },
+  earn: {
     id: 'earn',
     tag: 'Earn',
     icon: Briefcase,
@@ -98,7 +116,7 @@ export const JOURNEY = [
     to: '/earn',
     photo: 'earn',
   },
-  {
+  grow: {
     id: 'grow',
     tag: 'Grow',
     icon: ChartNoAxesCombined,
@@ -109,7 +127,13 @@ export const JOURNEY = [
     to: '/grow',
     photo: 'grow',
   },
-]
+}
+
+// "One journey. Your next step." cards, in journey order.
+export const JOURNEY = ['learn', 'fund', 'personal-loan', 'earn', 'grow'].map((k) => STATION[k])
+
+// The homepage hero carousel leads with personal loans.
+export const HERO_CARDS = ['personal-loan', 'learn', 'fund', 'earn', 'grow'].map((k) => STATION[k])
 
 /* --------------------------- learn / earn / grow ------------------------- */
 
@@ -524,7 +548,7 @@ export const LOANS = {
       ],
       disclaimer: 'Subject to lender eligibility, approval and terms.',
       photoKey: 'personal-loan',
-      photoAlt: 'A smiling man standing outdoors',
+      photoAlt: 'A young woman holding up the keys to her new home among moving boxes',
       card: loanCard,
     },
     uses: {
@@ -571,7 +595,7 @@ export const EXPERTS_PAGE = {
       { icon: Users, label: 'Compare side by side' },
     ],
     ctas: [
-      { label: 'Join as a counsellor', to: '#experts' },
+      { label: 'Join as a counsellor', to: '/counsellors' },
       { label: 'How matching works', to: '#how' },
     ],
     photoKey: 'experts',
@@ -589,73 +613,262 @@ export const EXPERTS_PAGE = {
   },
 }
 
-/* ------------------------------ institutions ----------------------------- */
+/* ------------------------------- partners -------------------------------- */
 
-export const INSTITUTIONS_PAGE = {
-  hero: {
-    crumbs: [{ label: 'Home', to: '/' }, { label: 'For Institutions' }],
-    chip: 'For Institutions',
-    chipIcon: Building2,
-    lead: 'Reach students',
-    accent: 'when they are deciding.',
-    sub: 'Universities, colleges, lenders and employers partner with Orbitaly to meet students with real context — not cold leads.',
-    features: [
-      { icon: Target, label: 'Matched students' },
-      { icon: ShieldCheck, label: 'Consent-based data' },
-      { icon: Eye, label: 'Transparent ranking' },
-    ],
-    ctas: [
-      { label: 'Partner with us', to: '#partner' },
-      { label: 'Who we work with', to: '#who' },
-    ],
-    photoKey: 'institutions',
-    photoAlt: 'University staff discussing plans in a campus corridor',
+// Shared enquiry fields.
+const F = {
+  name: { name: 'name', label: 'Your name', type: 'text', required: true, api: 'fullName' },
+  mobile: { name: 'mobile', label: 'Mobile', type: 'tel', required: true, placeholder: '10-digit mobile', api: 'mobile' },
+  email: { name: 'email', label: 'Email', type: 'email', api: 'email' },
+  city: { name: 'city', label: 'City', type: 'text', required: true, api: 'city' },
+  message: { name: 'message', label: 'Anything else we should know?', type: 'textarea', api: 'message' },
+}
+
+const PARTNER_POINTS = [
+  'A short call to understand how you work — no obligation.',
+  'Terms agreed in writing before anything goes live.',
+  'Student data is shared only with the student’s consent. We never sell lists.',
+]
+
+// /institutions, /sourcing-partners, /counsellors — all rendered by PartnerPage.
+export const PARTNER_PAGES = {
+  institutions: {
+    hero: {
+      crumbs: [{ label: 'Home', to: '/' }, { label: 'Partners' }, { label: 'Institute partners' }],
+      chip: 'Institute partners',
+      chipIcon: Building2,
+      lead: 'Help your students',
+      accent: 'start, and fund, their next step.',
+      sub: 'Colleges, universities, schools and coaching institutes tie up with Orbitaly so their students can plan the full cost, find funding through regulated lenders and get guidance — without your team running it.',
+      features: [
+        { icon: Wallet, label: 'Fee funding for your students' },
+        { icon: Users, label: 'Dedicated partner manager' },
+        { icon: ShieldCheck, label: 'Consent-based data' },
+      ],
+      ctas: [
+        { label: 'Enquire about a tie-up', to: '#enquire' },
+        { label: 'How the tie-up works', to: '#how' },
+      ],
+      photoKey: 'institutions',
+      photoAlt: 'University staff discussing plans in a campus corridor',
+    },
+    who: {
+      lead: 'Who we',
+      accent: 'partner with.',
+      sub: 'One tie-up, set up around how your institution already admits and supports students.',
+      items: [
+        { icon: Landmark, title: 'Colleges & universities', body: 'UG, PG and professional programmes, in India and abroad.' },
+        { icon: School, title: 'Schools', body: 'Help families plan for Class 11–12 and the move to college early.' },
+        { icon: BookOpen, title: 'Coaching institutes', body: 'Entrance, test-prep and skill courses that families pay for upfront.' },
+        { icon: Briefcase, title: 'Employers', body: 'Internships and first roles for students on Orbitaly, matched on skills.' },
+      ],
+    },
+    benefits: {
+      lead: 'What your',
+      accent: 'institution gets.',
+      items: [
+        { icon: Coins, title: 'Fewer fee drop-offs', body: 'Students who can’t pay upfront see their funding options at the point of admission, not after they’ve walked away.' },
+        { icon: Calculator, title: 'Clear cost planning', body: 'Families see the full cost — fees, stay, travel, devices — and the gap, before they commit.' },
+        { icon: Handshake, title: 'Regulated lending partners', body: 'Loans are decided and disbursed by regulated banks and NBFCs. Orbitaly is not a lender.' },
+        { icon: Headphones, title: 'One point of contact', body: 'A partner manager for your admissions team, plus help for students who get stuck.' },
+        { icon: Megaphone, title: 'Co-branded material', body: 'Campus sessions, brochures and a link your team can share with applicants.' },
+        { icon: TrendingUp, title: 'Regular reporting', body: 'Enquiries, applications and disbursals for your students, reviewed together.' },
+      ],
+    },
+    steps: {
+      lead: 'How the',
+      accent: 'tie-up works.',
+      items: [
+        { icon: MessageCircle, title: 'Send an enquiry', body: 'We call you back to understand your courses and fees.' },
+        { icon: FileText, title: 'Sign the agreement', body: 'Scope, branding and data terms, in writing.' },
+        { icon: Megaphone, title: 'Go live', body: 'Your link, campus sessions and counsellor briefing.' },
+        { icon: TrendingUp, title: 'Review together', body: 'Monthly look at what is working for your students.' },
+      ],
+    },
+    enquiry: {
+      lead: 'Enquire about',
+      accent: 'a tie-up.',
+      sub: 'Share a few details and we will get back to you, usually within one working day.',
+      points: PARTNER_POINTS,
+      kind: 'INSTITUTE',
+      submitLabel: 'Send enquiry',
+      fields: [
+        F.name,
+        { name: 'role', label: 'Your role', type: 'text', placeholder: 'e.g. Admissions head', api: 'role' },
+        { name: 'institution', label: 'Institution name', type: 'text', required: true, api: 'organisation' },
+        {
+          name: 'type',
+          label: 'Institution type',
+          type: 'select',
+          required: true,
+          api: 'category',
+          options: ['College / university', 'School', 'Coaching institute', 'Employer', 'Other'],
+        },
+        F.mobile,
+        F.city,
+        { name: 'students', label: 'Students per year (approx.)', type: 'text', api: 'details.studentsPerYear' },
+        F.email,
+        F.message,
+      ],
+    },
   },
-  who: {
-    lead: 'Who we',
-    accent: 'work with.',
-    sub: 'Every partnership is disclosed to students wherever it affects a recommendation.',
-    items: [
-      {
-        icon: School,
-        title: 'Universities & colleges',
-        body: 'Meet students whose profile and goals genuinely fit your programmes.',
+
+  sourcing: {
+    hero: {
+      crumbs: [{ label: 'Home', to: '/' }, { label: 'Partners' }, { label: 'Sourcing partners' }],
+      chip: 'Sourcing partners',
+      chipIcon: Network,
+      lead: 'Refer students.',
+      accent: 'Earn on every disbursal.',
+      sub: 'Education consultants, loan agents and DSAs, and anyone who works with students can refer them to Orbitaly for education and personal loans. We handle the process with our lending partners; you earn a payout when the loan is disbursed.',
+      features: [
+        { icon: IndianRupee, label: 'Payout on disbursal' },
+        { icon: Eye, label: 'Track every referral' },
+        { icon: Clock, label: 'Quick onboarding' },
+      ],
+      ctas: [
+        { label: 'Become a sourcing partner', to: PARTNER_SIGNUP_URL },
+        { label: 'How it works', to: '#how' },
+      ],
+      photoKey: 'sourcing',
+      photoAlt: 'An education consultant reviewing a loan application with a student',
+    },
+    who: {
+      lead: 'Who can',
+      accent: 'join.',
+      sub: 'If students already come to you for advice, you can help them get funded.',
+      items: [
+        { icon: Compass, title: 'Education consultants', body: 'Admissions and study-abroad consultants whose students need funding.' },
+        { icon: Landmark, title: 'DSAs & loan agents', body: 'Add education and student-focused personal loans to what you offer.' },
+        { icon: BookOpen, title: 'Coaching & school staff', body: 'Counsellors and staff who guide students and parents on next steps.' },
+        { icon: UserPlus, title: 'Independent referrers', body: 'Alumni, community leaders and freelancers with a student network.' },
+      ],
+    },
+    benefits: {
+      lead: 'Why partner',
+      accent: 'with Orbitaly.',
+      items: [
+        { icon: Percent, title: 'Clear, written payouts', body: 'Your payout structure is agreed in writing at onboarding, paid on successful disbursal.' },
+        { icon: Layers, title: 'More than one product', body: 'Education loans, personal loans and cost planning — one referral covers the student’s whole need.' },
+        { icon: Handshake, title: 'Regulated lenders', body: 'Applications go to regulated banks and NBFCs. Approval and terms are always the lender’s decision.' },
+        { icon: Eye, title: 'Status at every step', body: 'Know where each referral stands — from documents to disbursal.' },
+        { icon: Headphones, title: 'Support for your students', body: 'Our team handles documents and lender follow-ups, so you don’t chase paperwork.' },
+        { icon: Share2, title: 'Easy to share', body: 'A personal referral link and simple material to share with students and parents.' },
+      ],
+    },
+    steps: {
+      lead: 'How the',
+      accent: 'tie-up works.',
+      items: [
+        { icon: UserPlus, title: 'Sign up', body: 'Your mobile number and a one-time code.' },
+        { icon: BadgeCheck, title: 'Get onboarded', body: 'Business and bank details, KYC, and your referral link once approved.' },
+        { icon: Share2, title: 'Refer students', body: 'Share your link or send leads to your manager.' },
+        { icon: IndianRupee, title: 'Earn on disbursal', body: 'Payout as per your agreement.' },
+      ],
+      note: 'Payouts are made only on loans actually disbursed by a lending partner. Orbitaly never charges students for a referral.',
+    },
+    enquiry: {
+      lead: 'Become a',
+      accent: 'sourcing partner.',
+      sub: 'Sign up in the Orbitaly partner portal in a few minutes. Our partnerships team reviews your details and activates your referral link.',
+      points: [
+        'Sign up with your mobile number — no paperwork to start.',
+        'Add your business and bank details and KYC documents in the portal.',
+        'Once approved, share your referral link and track every student.',
+      ],
+      signup: {
+        title: 'Start in the partner portal',
+        body: 'Sign up with your mobile number and a one-time code, then complete your profile.',
+        label: 'Sign up as a sourcing partner',
+        url: PARTNER_SIGNUP_URL,
+        signInLabel: 'Already a partner? Sign in',
+        signInUrl: PARTNER_SIGNIN_URL,
       },
-      {
-        icon: Landmark,
-        title: 'Banks & NBFCs',
-        body: 'Receive well-prepared applicants who understand the full cost of their plans.',
-      },
-      {
-        icon: Briefcase,
-        title: 'Employers',
-        body: 'Hire interns and graduates matched on skills, with portfolios you can read.',
-      },
-      {
-        icon: Megaphone,
-        title: 'Brands',
-        body: 'Offer genuinely useful student benefits, clearly labelled as partner offers.',
-      },
-    ],
+    },
   },
-  steps: {
-    lead: 'How partnerships',
-    accent: 'work.',
-    items: [
-      { icon: MessageCircle, title: 'Start a conversation', body: 'Tell us what you offer.' },
-      { icon: ClipboardList, title: 'Agree the fit', body: 'Who it suits, and how.' },
-      { icon: Users, title: 'Meet matched students', body: 'Only with their consent.' },
-      { icon: TrendingUp, title: 'Review together', body: 'Outcomes, not just clicks.' },
-    ],
-  },
-  partner: {
-    lead: 'Start a',
-    accent: 'conversation.',
-    sub: 'Tell us about your organisation and what you have in mind.',
-    points: [
-      'Students see every commercial relationship that affects a recommendation.',
-      'Student data reaches partners only with consent.',
-      'We do not sell lists.',
-    ],
+
+  counsellors: {
+    hero: {
+      crumbs: [{ label: 'Home', to: '/' }, { label: 'Partners' }, { label: 'Counsellors' }],
+      chip: 'Counsellors',
+      chipIcon: UserCheck,
+      lead: 'Meet students who',
+      accent: 'match what you do.',
+      sub: 'Career, admissions and study-abroad counsellors join the Orbitaly expert network to be matched with students by course, country and goal — with their context, not cold leads.',
+      features: [
+        { icon: Target, label: 'Matched students' },
+        { icon: BadgeCheck, label: 'Verified profile' },
+        { icon: Calendar, label: 'Your hours, your fees' },
+      ],
+      ctas: [
+        { label: 'Join the network', to: '#enquire' },
+        { label: 'How it works', to: '#how' },
+      ],
+      photoKey: 'counsellors',
+      photoAlt: 'A counsellor on a video call with a student',
+    },
+    who: {
+      lead: 'Who we',
+      accent: 'look for.',
+      sub: 'Experienced counsellors who put the student’s fit ahead of a commission.',
+      items: [
+        { icon: Compass, title: 'Career counsellors', body: 'Stream, course and career choices for school and college students.' },
+        { icon: Globe, title: 'Study-abroad specialists', body: 'Country, university and visa guidance for overseas plans.' },
+        { icon: GraduationCap, title: 'Admissions experts', body: 'Applications, entrances and shortlists for Indian institutions.' },
+        { icon: Briefcase, title: 'Mentors & coaches', body: 'Skills, internships and first-job guidance for graduates.' },
+      ],
+    },
+    benefits: {
+      lead: 'What you',
+      accent: 'get.',
+      items: [
+        { icon: Target, title: 'Students who fit', body: 'Matched on course, country, budget and goal — and you see their context before the first call.' },
+        { icon: BadgeCheck, title: 'A verified profile', body: 'Your experience and specialisation shown to students, with a verified badge.' },
+        { icon: Calendar, title: 'You set the terms', body: 'Choose your hours and your fees. Fees are shown to students before they book.' },
+        { icon: Wallet, title: 'Funding, handled', body: 'When a plan needs a loan, Orbitaly and its lending partners take it from there.' },
+        { icon: Laptop, title: 'Simple tools', body: 'Bookings, student notes and follow-ups in one place.' },
+        { icon: ShieldCheck, title: 'Transparent by design', body: 'Any commercial relationship that affects a recommendation is disclosed to the student.' },
+      ],
+    },
+    steps: {
+      lead: 'How the',
+      accent: 'tie-up works.',
+      items: [
+        { icon: MessageCircle, title: 'Send an enquiry', body: 'Tell us your specialisation.' },
+        { icon: BadgeCheck, title: 'Get verified', body: 'A short call and credential check.' },
+        { icon: UserCheck, title: 'Go live', body: 'Your profile, fees and availability.' },
+        { icon: Users, title: 'Meet matched students', body: 'Sessions booked on your terms.' },
+      ],
+    },
+    enquiry: {
+      lead: 'Join the',
+      accent: 'expert network.',
+      sub: 'Share a few details and we will get back to you to set up a short verification call.',
+      points: PARTNER_POINTS,
+      kind: 'COUNSELLOR',
+      submitLabel: 'Send enquiry',
+      fields: [
+        F.name,
+        F.mobile,
+        {
+          name: 'specialisation',
+          label: 'Specialisation',
+          type: 'select',
+          required: true,
+          api: 'category',
+          options: ['Career counselling', 'Study abroad', 'Indian admissions', 'Skills & jobs mentoring', 'Other'],
+        },
+        {
+          name: 'experience',
+          label: 'Years of experience',
+          type: 'select',
+          api: 'details.experience',
+          options: ['Under 2', '2–5', '5–10', '10+'],
+        },
+        { name: 'organisation', label: 'Organisation (if any)', type: 'text', api: 'organisation' },
+        F.city,
+        F.message,
+      ],
+    },
   },
 }

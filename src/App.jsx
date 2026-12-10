@@ -10,9 +10,10 @@ import PillarPage from './pages/PillarPage'
 import FundHub from './pages/FundHub'
 import LoanPage from './pages/LoanPage'
 import Experts from './pages/Experts'
-import Institutions from './pages/Institutions'
+import PartnerPage from './pages/PartnerPage'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
+import { ASSISTANT_ENABLED } from './modules/assistant/config'
 
 // The survey is a self-contained module with its own chrome, and it shipped on
 // the public build while the college cohort was answering it. The research has
@@ -23,6 +24,10 @@ import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 // Internal analytics over the read-only admin API. Lazy for the same reason,
 // and because no public visitor should ever download it.
 const SurveyAdminPage = lazy(() => import('./modules/survey-admin/AdminPage'))
+
+// The floating Orbitaly Assistant. Lazy so the chat code never delays the
+// first paint of a marketing page.
+const AssistantWidget = lazy(() => import('./modules/assistant/AssistantWidget'))
 
 // Reset scroll between pages — but the nav links to in-page anchors as "/#learn",
 // so a hash has to win, otherwise arriving from /trust lands at the top instead
@@ -76,7 +81,15 @@ export default function App() {
             element={<LoanPage key="personal-loan" id="personal-loan" />}
           />
           <Route path="/experts" element={<Experts />} />
-          <Route path="/institutions" element={<Institutions />} />
+          <Route path="/institutions" element={<PartnerPage key="institutions" id="institutions" />} />
+          <Route
+            path="/sourcing-partners"
+            element={<PartnerPage key="sourcing" id="sourcing" />}
+          />
+          <Route
+            path="/counsellors"
+            element={<PartnerPage key="counsellors" id="counsellors" />}
+          />
           <Route path="/trust" element={<Trust />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           {/* The privacy policy PDF cites this URL for the lender list. */}
@@ -90,6 +103,11 @@ export default function App() {
       </Suspense>
       <MarketingChrome>
         <Footer />
+        {ASSISTANT_ENABLED && (
+          <Suspense fallback={null}>
+            <AssistantWidget />
+          </Suspense>
+        )}
       </MarketingChrome>
     </BrowserRouter>
   )

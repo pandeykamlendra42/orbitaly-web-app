@@ -14,6 +14,22 @@
       "destination": "https://uat.customerjourney.flyhifinance.com/api/survey/v1/admin/:path*"
     },
     {
+      "source": "/api/v1/partner-enquiries",
+      "destination": "https://uat.app.orbitaly.in/api/v1/partner-enquiries"
+    },
+    {
+      "source": "/api/assistant/:path*",
+      "destination": "https://uat.app.orbitaly.in/api/assistant/:path*"
+    },
+    {
+      "source": "/api/v1/auth/:path*",
+      "destination": "https://uat.app.orbitaly.in/api/v1/auth/:path*"
+    },
+    {
+      "source": "/api/v1/consents/:path*",
+      "destination": "https://uat.app.orbitaly.in/api/v1/consents/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -21,7 +37,12 @@
   "headers": [
     {
       "source": "/survey-analytics",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

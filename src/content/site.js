@@ -23,18 +23,44 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 // the path here so it can be switched back on for a future cohort.
 // export const SURVEY_PATH = '/student-survey-v1'
 
+// Partner pages — the Partners menu in the nav and the footer's Network column.
+export const PARTNER_LINKS = [
+  { label: 'Institute partners', href: '/institutions', note: 'Colleges, schools, coaching' },
+  { label: 'Sourcing partners', href: '/sourcing-partners', note: 'Refer students, earn payouts' },
+  { label: 'Counsellors', href: '/counsellors', note: 'Join the expert network' },
+]
+
+// An entry with `children` renders as a dropdown (desktop) / group (mobile).
 export const NAV_LINKS = [
   { label: 'Learn', href: '/learn' },
   { label: 'Earn', href: '/earn' },
   { label: 'Grow', href: '/grow' },
   { label: 'Plan & Fund', href: '/plan-and-fund' },
   { label: 'Experts', href: '/experts' },
-  { label: 'For Institutions', href: '/institutions' },
+  { label: 'Partners', children: PARTNER_LINKS },
+  { label: 'About', href: '/about' },
 ]
+
+// The Orbitaly business WhatsApp number, used for the assistant's human
+// fallback. International format, digits only (e.g. '919876543210').
+// Override with VITE_WHATSAPP_NUMBER. TODO(orbitaly): set the business number.
+export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '')
 
 // The Orbitaly web app. Product CTAs (check eligibility, funding gap, get
 // started) go here. Override per environment with VITE_APP_URL — the default
 // is the UAT build, so set the production URL before launch.
 export const APP_URL = import.meta.env.VITE_APP_URL || 'https://uat.app.orbitaly.in/'
 
-export const NAV_CTA = { label: 'Explore Orbitaly', href: APP_URL }
+export const NAV_CTA = { label: 'Check funding gap', href: APP_URL }
+
+// Orbitaly's API (orbitaly-core). Empty means same origin: locally Vite proxies
+// /api to the API on localhost (VITE_SURVEY_API_PROXY_TARGET, default :8080),
+// and on Vercel vercel.json rewrites /api/v1/partner-enquiries to UAT
+// (https://uat.app.orbitaly.in/api/v1). Same origin avoids CORS.
+export const API_BASE_URL = (import.meta.env.VITE_ORBITALY_API_BASE_URL || '').replace(/\/$/, '')
+
+// The partner portal, where sourcing partners sign up and sign in themselves.
+// Override with VITE_PARTNER_PORTAL_URL — the default is UAT.
+export const PARTNER_PORTAL_URL = (import.meta.env.VITE_PARTNER_PORTAL_URL || 'https://uat.partners.orbitaly.in').replace(/\/$/, '')
+export const PARTNER_SIGNUP_URL = `${PARTNER_PORTAL_URL}/sign-up`
+export const PARTNER_SIGNIN_URL = `${PARTNER_PORTAL_URL}/sign-in`

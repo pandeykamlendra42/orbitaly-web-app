@@ -1,8 +1,7 @@
 import { Reveal, SectionHead } from '../components/ui'
-import EnquiryForm from '../components/EnquiryForm'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { EXPERT_SIGNALS } from '../content/home'
-import { LEADS_ENABLED } from '../lib/leads'
-import { CONTACT_MAILTO } from '../content/site'
 
 export default function ExpertNetwork({ index } = {}) {
   return (
@@ -56,25 +55,13 @@ export default function ExpertNetwork({ index } = {}) {
                 conversation — not a list of cold numbers.
               </p>
 
-              <div className="mt-8">
-                {LEADS_ENABLED ? (
-                  <EnquiryForm kind="counsellor" submitLabel="Register interest" />
-                ) : (
-                  <div className="border-t border-rule pt-6">
-                    <p className="text-[14.5px] leading-[1.65] text-ink-2">
-                      Registration opens shortly. In the meantime, the student research is
-                      what shapes the network — including how counsellors get matched and
-                      what students say they would pay for. Want to be on the list early?
-                    </p>
-                    <a
-                      href={CONTACT_MAILTO}
-                      className="mt-5 inline-flex rounded-sm border border-ink px-6 py-3 text-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
-                    >
-                      Get in touch
-                    </a>
-                  </div>
-                )}
-              </div>
+              <Link
+                to="/counsellors"
+                className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-vivid px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-vivid-deep"
+              >
+                See how it works and join
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
           </Reveal>
         </div>

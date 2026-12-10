@@ -76,7 +76,7 @@ export default function Traction() {
     <section aria-labelledby="traction-title" className="bg-paper pb-20 lg:pb-24">
       <Container>
         <Reveal>
-          <div className="rounded-3xl bg-gradient-to-br from-vivid to-brand-deep p-6 shadow-[0_30px_60px_-35px_rgba(29,67,216,0.7)] sm:p-10">
+          <div className="rounded-3xl bg-gradient-to-br from-vivid to-[#061a5c] p-6 shadow-[0_30px_60px_-35px_rgba(13,42,142,0.7)] sm:p-10">
             <h2
               id="traction-title"
               className="text-center font-display text-[1.5rem] font-bold tracking-[-0.025em] text-white sm:text-[1.9rem]"
