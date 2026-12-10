@@ -41,10 +41,9 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about' },
 ]
 
-// Partner enquiries open WhatsApp with the form prefilled. International
-// format, digits only (e.g. '919876543210'). Override with VITE_WHATSAPP_NUMBER.
-// TODO(orbitaly): set the business number. While empty, the forms fall back
-// to a pre-filled email to CONTACT_EMAIL.
+// The Orbitaly business WhatsApp number, used for the assistant's human
+// fallback. International format, digits only (e.g. '919876543210').
+// Override with VITE_WHATSAPP_NUMBER. TODO(orbitaly): set the business number.
 export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '')
 
 // The Orbitaly web app. Product CTAs (check eligibility, funding gap, get
@@ -53,3 +52,15 @@ export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').repl
 export const APP_URL = import.meta.env.VITE_APP_URL || 'https://uat.app.orbitaly.in/'
 
 export const NAV_CTA = { label: 'Check funding gap', href: APP_URL }
+
+// Orbitaly's API (orbitaly-core). Empty means same origin: locally Vite proxies
+// /api to the API on localhost (VITE_SURVEY_API_PROXY_TARGET, default :8080),
+// and on Vercel vercel.json rewrites /api/v1/partner-enquiries to UAT
+// (https://uat.app.orbitaly.in/api/v1). Same origin avoids CORS.
+export const API_BASE_URL = (import.meta.env.VITE_ORBITALY_API_BASE_URL || '').replace(/\/$/, '')
+
+// The partner portal, where sourcing partners sign up and sign in themselves.
+// Override with VITE_PARTNER_PORTAL_URL — the default is UAT.
+export const PARTNER_PORTAL_URL = (import.meta.env.VITE_PARTNER_PORTAL_URL || 'https://uat.partners.orbitaly.in').replace(/\/$/, '')
+export const PARTNER_SIGNUP_URL = `${PARTNER_PORTAL_URL}/sign-up`
+export const PARTNER_SIGNIN_URL = `${PARTNER_PORTAL_URL}/sign-in`

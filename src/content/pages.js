@@ -53,7 +53,7 @@ import {
   UserPlus,
   Share2,
 } from 'lucide-react'
-import { APP_URL } from './site'
+import { APP_URL, PARTNER_SIGNIN_URL, PARTNER_SIGNUP_URL } from './site'
 
 /* ------------------------------ homepage --------------------------------- */
 
@@ -617,11 +617,11 @@ export const EXPERTS_PAGE = {
 
 // Shared enquiry fields.
 const F = {
-  name: { name: 'name', label: 'Your name', type: 'text', required: true },
-  mobile: { name: 'mobile', label: 'Mobile', type: 'tel', required: true, placeholder: '10-digit mobile' },
-  email: { name: 'email', label: 'Email', type: 'email' },
-  city: { name: 'city', label: 'City', type: 'text', required: true },
-  message: { name: 'message', label: 'Anything else we should know?', type: 'textarea' },
+  name: { name: 'name', label: 'Your name', type: 'text', required: true, api: 'fullName' },
+  mobile: { name: 'mobile', label: 'Mobile', type: 'tel', required: true, placeholder: '10-digit mobile', api: 'mobile' },
+  email: { name: 'email', label: 'Email', type: 'email', api: 'email' },
+  city: { name: 'city', label: 'City', type: 'text', required: true, api: 'city' },
+  message: { name: 'message', label: 'Anything else we should know?', type: 'textarea', api: 'message' },
 }
 
 const PARTNER_POINTS = [
@@ -690,22 +690,23 @@ export const PARTNER_PAGES = {
       accent: 'a tie-up.',
       sub: 'Share a few details and we will get back to you, usually within one working day.',
       points: PARTNER_POINTS,
-      intro: 'Hi Orbitaly, I would like to discuss an institute tie-up.',
-      submitLabel: 'Send on WhatsApp',
+      kind: 'INSTITUTE',
+      submitLabel: 'Send enquiry',
       fields: [
         F.name,
-        { name: 'role', label: 'Your role', type: 'text', placeholder: 'e.g. Admissions head' },
-        { name: 'institution', label: 'Institution name', type: 'text', required: true },
+        { name: 'role', label: 'Your role', type: 'text', placeholder: 'e.g. Admissions head', api: 'role' },
+        { name: 'institution', label: 'Institution name', type: 'text', required: true, api: 'organisation' },
         {
           name: 'type',
           label: 'Institution type',
           type: 'select',
           required: true,
+          api: 'category',
           options: ['College / university', 'School', 'Coaching institute', 'Employer', 'Other'],
         },
         F.mobile,
         F.city,
-        { name: 'students', label: 'Students per year (approx.)', type: 'text' },
+        { name: 'students', label: 'Students per year (approx.)', type: 'text', api: 'details.studentsPerYear' },
         F.email,
         F.message,
       ],
@@ -726,7 +727,7 @@ export const PARTNER_PAGES = {
         { icon: Clock, label: 'Quick onboarding' },
       ],
       ctas: [
-        { label: 'Become a sourcing partner', to: '#enquire' },
+        { label: 'Become a sourcing partner', to: PARTNER_SIGNUP_URL },
         { label: 'How it works', to: '#how' },
       ],
       photoKey: 'sourcing',
@@ -759,8 +760,8 @@ export const PARTNER_PAGES = {
       lead: 'How the',
       accent: 'tie-up works.',
       items: [
-        { icon: MessageCircle, title: 'Send an enquiry', body: 'Tell us who you work with.' },
-        { icon: BadgeCheck, title: 'Get onboarded', body: 'KYC, agreement and your referral link.' },
+        { icon: UserPlus, title: 'Sign up', body: 'Your mobile number and a one-time code.' },
+        { icon: BadgeCheck, title: 'Get onboarded', body: 'Business and bank details, KYC, and your referral link once approved.' },
         { icon: Share2, title: 'Refer students', body: 'Share your link or send leads to your manager.' },
         { icon: IndianRupee, title: 'Earn on disbursal', body: 'Payout as per your agreement.' },
       ],
@@ -769,25 +770,20 @@ export const PARTNER_PAGES = {
     enquiry: {
       lead: 'Become a',
       accent: 'sourcing partner.',
-      sub: 'Share a few details and our partnerships team will reach out on WhatsApp.',
-      points: PARTNER_POINTS,
-      intro: 'Hi Orbitaly, I would like to become a sourcing partner.',
-      submitLabel: 'Send on WhatsApp',
-      fields: [
-        F.name,
-        F.mobile,
-        {
-          name: 'type',
-          label: 'You are a',
-          type: 'select',
-          required: true,
-          options: ['Education consultant', 'DSA / loan agent', 'Coaching or school staff', 'Independent referrer', 'Other'],
-        },
-        { name: 'organisation', label: 'Firm / organisation', type: 'text' },
-        F.city,
-        { name: 'volume', label: 'Students you advise per month', type: 'text' },
-        F.message,
+      sub: 'Sign up in the Orbitaly partner portal in a few minutes. Our partnerships team reviews your details and activates your referral link.',
+      points: [
+        'Sign up with your mobile number — no paperwork to start.',
+        'Add your business and bank details and KYC documents in the portal.',
+        'Once approved, share your referral link and track every student.',
       ],
+      signup: {
+        title: 'Start in the partner portal',
+        body: 'Sign up with your mobile number and a one-time code, then complete your profile.',
+        label: 'Sign up as a sourcing partner',
+        url: PARTNER_SIGNUP_URL,
+        signInLabel: 'Already a partner? Sign in',
+        signInUrl: PARTNER_SIGNIN_URL,
+      },
     },
   },
 
@@ -849,8 +845,8 @@ export const PARTNER_PAGES = {
       accent: 'expert network.',
       sub: 'Share a few details and we will get back to you to set up a short verification call.',
       points: PARTNER_POINTS,
-      intro: 'Hi Orbitaly, I would like to join the counsellor network.',
-      submitLabel: 'Send on WhatsApp',
+      kind: 'COUNSELLOR',
+      submitLabel: 'Send enquiry',
       fields: [
         F.name,
         F.mobile,
@@ -859,15 +855,17 @@ export const PARTNER_PAGES = {
           label: 'Specialisation',
           type: 'select',
           required: true,
+          api: 'category',
           options: ['Career counselling', 'Study abroad', 'Indian admissions', 'Skills & jobs mentoring', 'Other'],
         },
         {
           name: 'experience',
           label: 'Years of experience',
           type: 'select',
+          api: 'details.experience',
           options: ['Under 2', '2–5', '5–10', '10+'],
         },
-        { name: 'organisation', label: 'Organisation (if any)', type: 'text' },
+        { name: 'organisation', label: 'Organisation (if any)', type: 'text', api: 'organisation' },
         F.city,
         F.message,
       ],

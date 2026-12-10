@@ -13,6 +13,7 @@ import Experts from './pages/Experts'
 import PartnerPage from './pages/PartnerPage'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
+import { ASSISTANT_ENABLED } from './modules/assistant/config'
 
 // The survey is a self-contained module with its own chrome, and it shipped on
 // the public build while the college cohort was answering it. The research has
@@ -23,6 +24,10 @@ import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 // Internal analytics over the read-only admin API. Lazy for the same reason,
 // and because no public visitor should ever download it.
 const SurveyAdminPage = lazy(() => import('./modules/survey-admin/AdminPage'))
+
+// The floating Orbitaly Assistant. Lazy so the chat code never delays the
+// first paint of a marketing page.
+const AssistantWidget = lazy(() => import('./modules/assistant/AssistantWidget'))
 
 // Reset scroll between pages — but the nav links to in-page anchors as "/#learn",
 // so a hash has to win, otherwise arriving from /trust lands at the top instead
@@ -98,6 +103,11 @@ export default function App() {
       </Suspense>
       <MarketingChrome>
         <Footer />
+        {ASSISTANT_ENABLED && (
+          <Suspense fallback={null}>
+            <AssistantWidget />
+          </Suspense>
+        )}
       </MarketingChrome>
     </BrowserRouter>
   )
