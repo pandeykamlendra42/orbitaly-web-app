@@ -1,6 +1,6 @@
 import { Reveal, SectionHead } from '../components/ui'
 import { ArrowRight } from 'lucide-react'
-import { APP_URL } from '../content/site'
+import { FUNDING_GAP_URL } from '../content/site'
 import FundingCalculator from '../components/FundingCalculator'
 
 /**
@@ -27,7 +27,7 @@ export default function PlanAndFund({ index } = {}) {
 
             <Reveal delay={0.1}>
               <a
-                href={APP_URL}
+                href={FUNDING_GAP_URL}
                 className="group mt-10 inline-flex items-center gap-2.5 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-brand-deep transition-colors hover:bg-paper-2"
               >
                 Check your funding gap

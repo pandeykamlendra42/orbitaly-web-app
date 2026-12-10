@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Award } from 'lucide-react'
 import { Reveal } from '../components/ui'
 import { ABOUT_HERO, WHY, WHAT_WE_DO, TEAM, VALUES } from '../content/about'
 import {
@@ -159,6 +159,27 @@ export default function About() {
             <div className="max-w-[60ch]">
               <H2>{TEAM.title}</H2>
               <p className="mt-5 text-[16.5px] leading-[1.65] text-ink-2">{TEAM.lede}</p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div className="mt-8 flex flex-col gap-5 bg-gradient-to-r from-vivid to-[#061a5c] p-6 sm:flex-row sm:items-center sm:gap-7 sm:px-9 sm:py-8">
+              <span
+                aria-hidden="true"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#7fd8fb] ring-1 ring-white/20"
+              >
+                <Award className="h-7 w-7" strokeWidth={1.6} />
+              </span>
+              <p className="text-pretty font-display text-[19px] font-semibold leading-[1.4] tracking-[-0.015em] text-white sm:text-[23px]">
+                {TEAM.proof.map((part) =>
+                  part.mark ? (
+                    <span key={part.text} className="text-[#7fd8fb]">
+                      {part.text}
+                    </span>
+                  ) : (
+                    part.text
+                  ),
+                )}
+              </p>
             </div>
           </Reveal>
           {/* Two-up on phones and tablets; from lg, as many equal columns as

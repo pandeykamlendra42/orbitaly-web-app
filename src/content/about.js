@@ -51,6 +51,14 @@ export const WHAT_WE_DO = {
 export const TEAM = {
   title: 'The team built to execute',
   lede: 'Deep lending expertise meets AI-native product and platform engineering.',
+  // Shown as a highlighted banner; parts with `mark` are picked out in cyan.
+  proof: [
+    { text: 'The same team that built the ' },
+    { text: 'best digital onboarding experience at Flyhi Finance', mark: true },
+    { text: ' and has operated in the education finance sector ' },
+    { text: 'since 2021', mark: true },
+    { text: '.' },
+  ],
   members: [
     {
       name: 'Brajesh Pranami',

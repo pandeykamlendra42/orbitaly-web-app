@@ -91,6 +91,43 @@ body {
   color: #ffffff;
 }
 
+/* ComingSoonDialog: entrance, and the orbiting icon. */
+@keyframes soon-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@keyframes soon-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes soon-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes soon-tinker {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes soon-pulse {
+  from {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
 /* Quality floor: honour the OS "reduce motion" setting for every animation. */
 @media (prefers-reduced-motion: reduce) {
   html {
