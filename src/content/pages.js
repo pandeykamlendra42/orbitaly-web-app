@@ -53,7 +53,7 @@ import {
   UserPlus,
   Share2,
 } from 'lucide-react'
-import { APP_URL, PARTNER_SIGNIN_URL, PARTNER_SIGNUP_URL } from './site'
+import { APP_URL, FUNDING_GAP_URL, PARTNER_SIGNIN_URL, PARTNER_SIGNUP_URL } from './site'
 
 /* ------------------------------ homepage --------------------------------- */
 
@@ -63,7 +63,7 @@ export const HOME_HERO = {
   accent: 'Find your next move.',
   sub: 'Explore courses and institutions in India and abroad. Plan education costs, prepare for work and build financial confidence.',
   ctas: [
-    { label: 'Check your funding gap', to: APP_URL },
+    { label: 'Check your funding gap', to: FUNDING_GAP_URL },
     { label: 'See the journey', to: '/#journey' },
   ],
   tagline: 'Human-powered AI. One connected journey.',
@@ -144,6 +144,8 @@ const startBand = (what) => ({
   ctaBody: 'It takes a few minutes and you can pick up where you left off.',
 })
 
+// `soon` is the dialog behind "Get started" until each product is live. To launch
+// one, give its hero CTA a `to` and drop the onClick on AppCta in PillarPage.
 export const PILLAR_PAGES = {
   learn: {
     hero: {
@@ -159,7 +161,7 @@ export const PILLAR_PAGES = {
         { icon: UserCheck, label: 'Verified experts' },
       ],
       ctas: [
-        { label: 'Get started', to: APP_URL },
+        { label: 'Get started' },
         { label: "What's inside", to: '#inside' },
       ],
       photoKey: 'learn',
@@ -212,6 +214,10 @@ export const PILLAR_PAGES = {
     },
     showOverseas: true,
     start: startBand('see the study paths that fit you'),
+    soon: {
+      title: 'Your study path is taking shape.',
+      body: 'We’re busy mapping careers, courses and campuses into one clear route. Learn isn’t live just yet, but our team is actively building it.',
+    },
   },
 
   earn: {
@@ -228,7 +234,7 @@ export const PILLAR_PAGES = {
         { icon: FileText, label: 'Portfolio-ready' },
       ],
       ctas: [
-        { label: 'Get started', to: APP_URL },
+        { label: 'Get started' },
         { label: "What's inside", to: '#inside' },
       ],
       photoKey: 'earn',
@@ -280,6 +286,10 @@ export const PILLAR_PAGES = {
       ],
     },
     start: startBand('find work that fits your skills'),
+    soon: {
+      title: 'Your first big break is being built.',
+      body: 'We’re wiring up the link between what you can do and who needs it. Earn isn’t live just yet, but our team is actively building it.',
+    },
   },
 
   grow: {
@@ -296,7 +306,7 @@ export const PILLAR_PAGES = {
         { icon: Target, label: 'Your own goals' },
       ],
       ctas: [
-        { label: 'Get started', to: APP_URL },
+        { label: 'Get started' },
         { label: "What's inside", to: '#inside' },
       ],
       photoKey: 'grow',
@@ -348,6 +358,10 @@ export const PILLAR_PAGES = {
       ],
     },
     start: startBand('build money habits that last'),
+    soon: {
+      title: 'Good things take time to grow.',
+      body: 'We’re planting the tools for better saving, smarter credit and bigger goals. Grow isn’t live just yet, but our team is actively building it.',
+    },
   },
 }
 
@@ -394,7 +408,7 @@ export const FUND_HUB = {
       { icon: Headphones, label: 'Guided support' },
     ],
     ctas: [
-      { label: 'Check your funding gap', to: APP_URL },
+      { label: 'Check your funding gap', to: FUNDING_GAP_URL },
       { label: 'How it works', to: '#how' },
     ],
     disclaimer: 'Subject to lender eligibility, approval and terms.',
@@ -639,7 +653,7 @@ export const PARTNER_PAGES = {
       chipIcon: Building2,
       lead: 'Help your students',
       accent: 'start, and fund, their next step.',
-      sub: 'Colleges, universities, schools and coaching institutes tie up with Orbitaly so their students can plan the full cost, find funding through regulated lenders and get guidance — without your team running it.',
+      sub: 'Colleges, universities, schools, coaching and vocational training institutes tie up with Orbitaly so their students can plan the full cost, find funding through regulated lenders and get guidance — without your team running it.',
       features: [
         { icon: Wallet, label: 'Fee funding for your students' },
         { icon: Users, label: 'Dedicated partner manager' },
@@ -660,7 +674,7 @@ export const PARTNER_PAGES = {
         { icon: Landmark, title: 'Colleges & universities', body: 'UG, PG and professional programmes, in India and abroad.' },
         { icon: School, title: 'Schools', body: 'Help families plan for Class 11–12 and the move to college early.' },
         { icon: BookOpen, title: 'Coaching institutes', body: 'Entrance, test-prep and skill courses that families pay for upfront.' },
-        { icon: Briefcase, title: 'Employers', body: 'Internships and first roles for students on Orbitaly, matched on skills.' },
+        { icon: Laptop, title: 'Vocational training institutes', body: 'Job-ready courses such as computer programming, CAD/CAM, AutoCAD, beautician and air hostess training.' },
       ],
     },
     benefits: {
@@ -702,7 +716,7 @@ export const PARTNER_PAGES = {
           type: 'select',
           required: true,
           api: 'category',
-          options: ['College / university', 'School', 'Coaching institute', 'Employer', 'Other'],
+          options: ['College / university', 'School', 'Coaching institute', 'Vocational training institute', 'Other'],
         },
         F.mobile,
         F.city,

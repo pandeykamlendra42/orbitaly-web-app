@@ -12,7 +12,7 @@
  *   chips   — suggested follow-ups, sent as the user's next message
  *   actions — link buttons { label, href }
  */
-import { APP_URL, CONTACT_EMAIL, WHATSAPP_NUMBER } from '../../content/site'
+import { APP_URL, FUNDING_GAP_URL, CONTACT_EMAIL, WHATSAPP_NUMBER } from '../../content/site'
 import { LOAN_DISCLAIMER, PILLAR_PAGES, EXPERTS_PAGE } from '../../content/pages'
 import { TRUST_POINTS } from '../../content/home'
 
@@ -100,7 +100,7 @@ const INTENTS = [
       PERSONAL.test(text)
         ? {
             text: "I'd love to work that out with you. Soon I'll calculate your funding gap right here and save it for you, after a quick mobile number check.\n\nFor now, the Orbitaly app does it step by step — every cost line, what your family can arrange, and the gap that's left.",
-            actions: [appAction('Check my funding gap')],
+            actions: [{ label: 'Check my funding gap', href: FUNDING_GAP_URL }],
             chips: ['How does the funding gap work?'],
           }
         : {

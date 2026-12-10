@@ -36,7 +36,8 @@ export const NAV_LINKS = [
   { label: 'Earn', href: '/earn' },
   { label: 'Grow', href: '/grow' },
   { label: 'Plan & Fund', href: '/plan-and-fund' },
-  { label: 'Experts', href: '/experts' },
+  // Hidden for now; the /experts page itself is still live.
+  // { label: 'Experts', href: '/experts' },
   { label: 'Partners', children: PARTNER_LINKS },
   { label: 'About', href: '/about' },
 ]
@@ -51,7 +52,11 @@ export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '').repl
 // is the UAT build, so set the production URL before launch.
 export const APP_URL = import.meta.env.VITE_APP_URL || 'https://uat.app.orbitaly.in/'
 
-export const NAV_CTA = { label: 'Check funding gap', href: APP_URL }
+// Every "Check your funding gap" button. Follows APP_URL, so it moves to
+// production with it.
+export const FUNDING_GAP_URL = `${APP_URL.replace(/\/+$/, '')}/sign-in`
+
+export const NAV_CTA = { label: 'Check funding gap', href: FUNDING_GAP_URL }
 
 // Orbitaly's API (orbitaly-core). Empty means same origin: locally Vite proxies
 // /api to the API on localhost (VITE_SURVEY_API_PROXY_TARGET, default :8080),

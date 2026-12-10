@@ -31,20 +31,31 @@ export function SmartLink({ to, children, ...rest }) {
   )
 }
 
-export function Button({ to, children, variant = 'primary', className = '', arrow = true }) {
+/** A link when given `to`, a real button when given `onClick`. */
+export function Button({ to, onClick, children, variant = 'primary', className = '', arrow = true }) {
   const styles = {
     primary: 'bg-vivid text-white hover:bg-vivid-deep shadow-[0_10px_24px_-12px_rgba(13,42,142,0.6)]',
     secondary: 'border border-rule bg-paper text-ink hover:border-ink',
   }
-  return (
-    <SmartLink
-      to={to}
-      className={`group inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-6 py-3.5 text-[15px] font-semibold transition-colors sm:w-auto ${styles[variant]} ${className}`}
-    >
+  const cls = `group inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-6 py-3.5 text-[15px] font-semibold transition-colors sm:w-auto ${styles[variant]} ${className}`
+  const content = (
+    <>
       {children}
       {arrow && variant === 'primary' && (
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       )}
+    </>
+  )
+  if (!to) {
+    return (
+      <button type="button" onClick={onClick} className={`cursor-pointer ${cls}`}>
+        {content}
+      </button>
+    )
+  }
+  return (
+    <SmartLink to={to} onClick={onClick} className={cls}>
+      {content}
     </SmartLink>
   )
 }
@@ -145,7 +156,12 @@ export function PageHero({
           {ctas.length > 0 && (
             <div className="mt-9 flex flex-wrap gap-3 short:mt-6">
               {ctas.map((c, i) => (
-                <Button key={c.label} to={c.to} variant={i === 0 ? 'primary' : 'secondary'}>
+                <Button
+                  key={c.label}
+                  to={c.to}
+                  onClick={c.onClick}
+                  variant={i === 0 ? 'primary' : 'secondary'}
+                >
                   {c.label}
                 </Button>
               ))}
@@ -402,12 +418,12 @@ export function Disclaimer({ children }) {
   )
 }
 
-/** A product call to action: opens the Orbitaly app, with email as a fallback. */
-export function AppCta({ label, body }) {
+/** A product call to action: opens the Orbitaly app (or runs `onClick`), with email as a fallback. */
+export function AppCta({ label, body, onClick }) {
   return (
     <div>
       {body && <p className="text-[15px] leading-[1.65] text-ink-2">{body}</p>}
-      <Button to={APP_URL} className={body ? 'mt-6' : ''}>
+      <Button to={onClick ? undefined : APP_URL} onClick={onClick} className={body ? 'mt-6' : ''}>
         {label}
       </Button>
       <p className="mt-5 text-[13.5px] text-ink-3">
