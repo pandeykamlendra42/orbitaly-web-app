@@ -14,6 +14,7 @@ import PartnerPage from './pages/PartnerPage'
 import { SURVEY_ROUTES } from './modules/survey/routes'
 import { SURVEY_ADMIN_ROUTES } from './modules/survey-admin/routes'
 import { ASSISTANT_ENABLED } from './modules/assistant/config'
+import { SITE_NAME, OG_IMAGE, SITE_URL, pageFor, canonicalFor } from './content/seo'
 
 // The survey is a self-contained module with its own chrome, and it shipped on
 // the public build while the college cohort was answering it. The research has
@@ -47,6 +48,46 @@ function ScrollToTop() {
   return null
 }
 
+// Title, description, canonical and social tags for the current page. The
+// prerendered HTML already carries them; this keeps them right after in-app
+// navigation, by updating the tags in place rather than adding duplicates.
+function setTag(selector, create, attr, value) {
+  let el = document.head.querySelector(selector)
+  if (!el) {
+    el = create()
+    document.head.appendChild(el)
+  }
+  el.setAttribute(attr, value)
+}
+
+function RouteMeta() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const page = pageFor(pathname)
+    if (!page) return
+    const url = canonicalFor(page.path)
+    document.title = page.title
+    const meta = (key, value, prop = 'name') =>
+      setTag(`meta[${prop}="${key}"]`, () => {
+        const m = document.createElement('meta')
+        m.setAttribute(prop, key)
+        return m
+      }, 'content', value)
+    meta('description', page.description)
+    meta('og:title', page.title, 'property')
+    meta('og:description', page.description, 'property')
+    meta('og:url', url, 'property')
+    meta('og:site_name', SITE_NAME, 'property')
+    meta('og:image', `${SITE_URL}${OG_IMAGE}`, 'property')
+    setTag('link[rel="canonical"]', () => {
+      const l = document.createElement('link')
+      l.rel = 'canonical'
+      return l
+    }, 'href', url)
+  }, [pathname])
+  return null
+}
+
 // The survey carries its own progress header and submit bar; the marketing nav
 // and footer would only offer ways to abandon it half-answered.
 const CHROMELESS_ROUTES = [...SURVEY_ROUTES, ...SURVEY_ADMIN_ROUTES]
@@ -57,10 +98,13 @@ function MarketingChrome({ children }) {
   return children
 }
 
-export default function App() {
+// Everything inside the router. The browser wraps it in BrowserRouter; the
+// build-time prerender (entry-server.jsx) wraps it in StaticRouter.
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
+      <RouteMeta />
       <MarketingChrome>
         <Navbar />
       </MarketingChrome>
@@ -109,6 +153,14 @@ export default function App() {
           </Suspense>
         )}
       </MarketingChrome>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }
