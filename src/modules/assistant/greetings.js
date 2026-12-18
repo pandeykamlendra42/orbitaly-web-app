@@ -3,7 +3,7 @@
  * opened the panel, so the first suggestions match what they were reading.
  */
 
-const BASE = "Hi! I'm the Orbitaly Assistant. I can answer questions about Orbitaly and help you plan and fund your studies."
+const BASE = "Hi! I'm Orbi, Orbitaly's guide. I can answer your questions and help you find your funding gap."
 
 const BY_PAGE = [
   {
@@ -18,8 +18,8 @@ const BY_PAGE = [
   },
   {
     match: (p) => p === '/experts',
-    text: `${BASE}\n\nLooking for guidance? I can tell you how our experts work.`,
-    chips: ['How do counsellors help?', 'Talk to a person', 'What is Orbitaly?'],
+    text: `${BASE}\n\nWhat would you like to know?`,
+    chips: ['What is a funding gap?', 'Talk to a person', 'What is Orbitaly?'],
   },
   {
     match: (p) => ['/institutions', '/sourcing-partners', '/counsellors'].includes(p),
@@ -29,8 +29,8 @@ const BY_PAGE = [
 ]
 
 const DEFAULT = {
-  text: BASE,
-  chips: ['What is Orbitaly?', 'How can you help me fund college?', 'Is my college covered?'],
+  text: `${BASE}\n\nAre you a student or a parent?`,
+  chips: ["I'm a student", "I'm a parent", 'What is a funding gap?'],
 }
 
 export function greetingFor(pathname = '/') {

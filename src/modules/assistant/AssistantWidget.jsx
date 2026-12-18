@@ -156,7 +156,7 @@ function Panel({ messages, typing, session, ctx, onFeedback, onReset, onClose })
           <img src={markUrl} alt="" className="h-6 w-auto" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[15px] leading-tight font-semibold">Orbitaly Assistant</p>
+          <p className="font-display text-[15px] leading-tight font-semibold">Orbi · Orbitaly guide</p>
           {session ? (
             <p className="flex items-center gap-1 text-xs text-white/80" data-testid="assistant-signed-in">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
@@ -316,6 +316,25 @@ function Message({ message, showChips, onChip, ctx, onFeedback, onNavigate }) {
   )
 }
 
+// Orbi writes web addresses as plain text (e.g. the app's). Punctuation after one is not part of it.
+function linkify(text) {
+  return text.split(/(https?:\/\/[^\s<>()]*[^\s<>().,!?;:'"।])/g).map((part, i) =>
+    i % 2 ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium break-words text-brand underline"
+      >
+        {part.replace(/^https?:\/\//, '')}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
 // Paragraphs split by a blank line; consecutive "- " lines become a list.
 function RichText({ text = '' }) {
   return text.split(/\n{2,}/).map((block, i) => {
@@ -324,14 +343,14 @@ function RichText({ text = '' }) {
       return (
         <ul key={i} className="list-disc space-y-1 pl-5">
           {lines.map((l, j) => (
-            <li key={j}>{l.slice(2)}</li>
+            <li key={j}>{linkify(l.slice(2))}</li>
           ))}
         </ul>
       )
     }
     return (
       <p key={i} className="whitespace-pre-wrap">
-        {block}
+        {linkify(block)}
       </p>
     )
   })

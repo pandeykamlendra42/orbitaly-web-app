@@ -445,7 +445,7 @@ function InstitutesCard({ data, ctx }) {
 
 function CallbackFormCard({ data, ctx }) {
   const [slot, setSlot] = useState(data.slots?.[0] ?? '')
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(data.note ?? '')
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState(null)
@@ -467,7 +467,7 @@ function CallbackFormCard({ data, ctx }) {
   return (
     <form className={shell} onSubmit={submit} data-testid="assistant-callback-form">
       <fieldset>
-        <legend className={label}>When should we call?</legend>
+        <legend className={label}>When should we contact you?</legend>
         <div className="flex flex-wrap gap-1.5">
           {data.slots.map((s) => (
             <button
@@ -513,7 +513,7 @@ function CallbackDoneCard({ data }) {
       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-state-live" aria-hidden />
       <div>
         <p className="font-semibold">{data.alreadyBooked ? 'Callback already booked' : 'Callback booked'}</p>
-        <p className="text-ink-2">We'll call you {lowerFirst(data.slot)}.</p>
+        <p className="text-ink-2">We'll contact you {lowerFirst(data.slot)}.</p>
         <p className="mt-1 font-mono text-[12px] text-ink-3">Reference {data.reference}</p>
       </div>
     </div>

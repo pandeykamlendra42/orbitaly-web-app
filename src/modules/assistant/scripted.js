@@ -175,7 +175,7 @@ const INTENTS = [
     id: 'pillars',
     test: /\b(learn|earn|grow|career|job|internship|budget|money habits|pillars?)\b/i,
     reply: () => ({
-      text: `Orbitaly is built around three steps:\n\n- Learn: ${pillarSub('learn')}\n- Earn: ${pillarSub('earn')}\n- Grow: ${pillarSub('grow')}`,
+      text: `Learn, Earn and Grow are coming soon; they aren't live yet:\n\n- Learn: ${pillarSub('learn')}\n- Earn: ${pillarSub('earn')}\n- Grow: ${pillarSub('grow')}\n\nWhat you can use today is the funding gap check.`,
       actions: [
         { label: 'Learn', href: '/learn' },
         { label: 'Earn', href: '/earn' },
@@ -196,6 +196,14 @@ const INTENTS = [
     }),
   },
   {
+    id: 'abroad',
+    test: /\b(abroad|overseas|foreign)\b/i,
+    reply: () => ({
+      text: "Our current launch focuses on funding in India, so study-abroad loans aren't part of it right now. Our team can note your interest:",
+      actions: contactActions(),
+    }),
+  },
+  {
     id: 'fund',
     test: /\b(loan|fund|funding|finance|pay for|afford|abroad|overseas|study)\b/i,
     reply: () => ({
@@ -211,7 +219,7 @@ const INTENTS = [
     id: 'about',
     test: /\b(orbitaly|who are you|what (do|can) you|about you|what is this)\b/i,
     reply: () => ({
-      text: "Orbitaly is a growth platform for students and young adults: Learn (find the study path that fits you), Earn (prepare for work) and Grow (build money skills). Today you can plan the full cost of your education and fund it through regulated lending partners.\n\nI'm Orbitaly's assistant — ask me anything about how it works.",
+      text: "Orbitaly is an education and finance app for students and parents. Today you can see the full cost of your plan, find your funding gap and explore funding through our lending partner. Learn, Earn and Grow are coming soon.\n\nI'm Orbi, Orbitaly's guide. Ask me anything about how it works.",
       chips: ['How can you help me fund college?', 'Tell me about Learn, Earn and Grow', 'How does Orbitaly make money?'],
     }),
   },
